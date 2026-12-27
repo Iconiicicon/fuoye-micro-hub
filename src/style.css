@@ -27,3 +27,33 @@
 .resource-pending{color:#9a8a72;font-size:8px;text-align:right}
 @media(max-width:760px){.course-filters{grid-template-columns:1fr 1fr}.course-filters .search{grid-column:1/-1}.course-detail-head{gap:10px}.course-detail-head .tag{white-space:nowrap}.resource-item{align-items:flex-start;flex-wrap:wrap}.resource-info{flex:1 1 calc(100% - 50px)}.resource-item>a,.resource-pending{margin-left:48px}}
 @media(max-width:380px){.course-filters{grid-template-columns:1fr}.course-filters .search{grid-column:auto}}
+
+/* Lecturer and departmental administrator upload workspace */
+.staff-page{max-width:900px}
+.staff-course-form,.staff-upload-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:18px 0;padding:18px;border:1px solid #e6ede6;border-radius:9px;background:#fbfcfa}
+.staff-upload-form{grid-template-columns:1fr 1fr;background:#fff}
+.staff-section-title{grid-column:1/-1;display:flex;flex-direction:column;gap:4px;margin-bottom:3px}
+.staff-section-title b{font:700 13px Manrope;color:#304638}
+.staff-section-title small{font-size:9px;color:#89978e}
+.staff-course-form input,.staff-course-form select,.staff-upload-form input:not([type=file]),.staff-upload-form select,.staff-upload-form textarea{width:100%;min-width:0;border:1px solid #dfe8e1;border-radius:7px;padding:11px 12px;background:#fff;color:#344b3b;font:11px 'DM Sans',sans-serif;outline-color:#88a76e}
+.staff-upload-form label{display:grid;gap:7px;color:#617267;font-size:10px;font-weight:700}
+.staff-upload-form textarea{resize:vertical;min-height:70px}
+.staff-upload-form .file-picker{grid-column:1/-1;border:1px dashed #b9c9b8;border-radius:8px;padding:13px;background:#f8faf7;color:#55775a}
+.staff-upload-form input[type=file]{font-size:10px;color:#6e7e72}
+.staff-upload-form .file-picker small{font-size:9px;color:#718b70;overflow-wrap:anywhere}
+.staff-upload-form .auth-submit,.staff-course-form .auth-submit{border:0;background:#183c30;color:#fff;border-radius:6px;padding:12px 15px;font-size:10px;font-weight:700;cursor:pointer}
+.staff-upload-form .auth-submit:disabled,.staff-course-form .auth-submit:disabled{opacity:.55;cursor:not-allowed}
+.staff-course-form .auth-submit{align-self:end}
+.staff-message{border:1px solid #dce8d8;background:#f5f9f1;color:#52744e;padding:11px 13px;border-radius:7px;font-size:10px;line-height:1.5;margin:12px 0}
+.staff-list-title{margin:24px 0 12px}
+.staff-resource-list{display:grid;gap:8px}
+.staff-resource{display:flex;align-items:center;gap:12px;border:1px solid #e8eee8;background:#fff;border-radius:8px;padding:12px}
+.staff-resource>div{flex:1;min-width:0}
+.staff-resource b{display:block;font:700 11px Manrope;color:#344b3b}
+.staff-resource small{display:block;font-size:8px;color:#87958b;margin-top:4px}
+.staff-resource>span{font-size:8px;font-weight:700;border-radius:20px;padding:5px 8px;white-space:nowrap}
+.staff-resource .published{background:#eaf3e7;color:#4f7c4f}
+.staff-resource .draft{background:#f6eee4;color:#9a7953}
+.staff-resource button{border:1px solid #dfe8df;background:#f8faf7;color:#54765a;border-radius:6px;padding:8px 10px;font-size:9px;font-weight:700;white-space:nowrap}
+.staff-resource button:disabled{opacity:.5}
+@media(max-width:600px){.staff-course-form,.staff-upload-form{grid-template-columns:1fr;padding:13px}.staff-section-title,.staff-upload-form .file-picker{grid-column:auto}.staff-resource{flex-wrap:wrap;gap:8px}.staff-resource>div{flex:1 1 100%}.staff-resource>span{margin-right:auto}}
