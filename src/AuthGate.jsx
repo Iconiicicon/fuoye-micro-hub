@@ -19,7 +19,7 @@ export default function AuthGate({ children }) {
   useEffect(() => {
     if (!session?.user || !supabase) { setProfile(null); return; }
     let active = true;
-    supabase.from('fuoye_profiles').select('full_name,email,matric_number,level,role')
+    supabase.from('fuoye_profiles').select('full_name,email,matric_number,faculty,department,level,role')
       .eq('id', session.user.id).single()
       .then(({ data, error }) => { if (active && !error) setProfile(data); });
     return () => { active = false; };
@@ -49,7 +49,7 @@ export default function AuthGate({ children }) {
   };
 
   if (!supabase) return <div className="auth-screen"><div className="auth-card"><div className="logo">M<span>.</span></div><p className="auth-kicker">FUOYE MICRO HUB</p><h1>Almost ready.</h1><p>Supabase connection settings are missing from this Netlify site. Add the two Vite environment variables and redeploy to activate accounts.</p><code>VITE_SUPABASE_URL</code><code>VITE_SUPABASE_PUBLISHABLE_KEY</code></div></div>;
-  if (session) return <><div className="account-strip"><span>Signed in{profile?.full_name ? `, ${profile.full_name}` : ''} · FUOYE Microbiology</span><button onClick={() => supabase.auth.signOut()}>Sign out</button></div>{children}</>;
+  if (session) return <><div className="account-strip"><span>Signed in{profile?.full_name ? `, ${profile.full_name}` : ''} · FUOYE Microbiology</span><button onClick={() => supabase.auth.signOut()}>Sign out</button></div>{React.cloneElement(children,{profile,session,onProfileUpdate:setProfile})}</>;
 
   return <div className="auth-screen"><form className="auth-card" onSubmit={submit}>
     <div className="logo">M<span>.</span></div><p className="auth-kicker">FEDERAL UNIVERSITY OYE-EKITI</p>
