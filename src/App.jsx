@@ -1,8 +1,10 @@
 import React,{useState}from'react';
+import AuthGate from './AuthGate.jsx';
+import './auth.css';
 const nav=[['Overview','⌂'],['Announcements','◉'],['Courses','▤'],['Past Questions','▧'],['Timetable','▦'],['GPA Calculator','◈'],['Microbiology Lab','⚗'],['Community','◎']];
 const notices=[['DEPARTMENT','Today · 9:15 AM','Welcome to the new academic workspace','Find course resources, departmental updates and academic support in one place.'],['ACADEMIC','Yesterday · 3:40 PM','Course registration reminder','Confirm your course registration details with the departmental office before the published deadline.'],['STUDENT NOTICE','Dec 22 · 11:00 AM','Microbiology study group','A peer-led revision session is being organised for 300 and 400 level students.']];
 const courses=[['MCB 301','General Microbiology','300 Level','mint'],['MCB 305','Microbial Physiology','300 Level','blue'],['MCB 401','Medical Microbiology','400 Level','gold'],['MCB 407','Industrial Microbiology','400 Level','rose']];
-export default function App(){
+function Dashboard(){
 const[active,setActive]=useState('Overview'),[role,setRole]=useState('Student'),[search,setSearch]=useState(''),[showProfile,setShowProfile]=useState(false),[notice,setNotice]=useState(null);
 const[rows,setRows]=useState([{code:'MCB 401',unit:3,grade:'A'},{code:'MCB 403',unit:2,grade:'B'},{code:'MCB 405',unit:3,grade:'A'}]);
 const gp={A:5,B:4,C:3,D:2,E:1,F:0},units=rows.reduce((s,x)=>s+Number(x.unit||0),0),points=rows.reduce((s,x)=>s+Number(x.unit||0)*gp[x.grade],0),gpa=units?(points/units).toFixed(2):'0.00';
@@ -25,3 +27,5 @@ return <div className="shell"><aside className="sidebar"><div className="brand">
 <nav className="mobile-nav">{[['Overview','⌂'],['Announcements','◉'],['Courses','▤'],['GPA Calculator','◈'],['Community','◎']].map(([n,ic])=><button className={active===n?'on':''} key={n} onClick={()=>open(n)}><b>{ic}</b><small>{n==='GPA Calculator'?'GPA':n}</small></button>)}</nav>
 {notice&&<div className="backdrop" onClick={()=>setNotice(null)}><div className="modal" onClick={e=>e.stopPropagation()}><button className="close" onClick={()=>setNotice(null)}>×</button><small>FUOYE MICRO HUB</small><h3>{notice.title}</h3><p>{notice.body}</p><button className="ok" onClick={()=>setNotice(null)}>Got it</button></div></div>}</div>
 }
+
+export default function App(){ return <AuthGate><Dashboard /></AuthGate>; }
