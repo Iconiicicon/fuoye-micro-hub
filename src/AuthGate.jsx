@@ -1,0 +1,70 @@
+import React, { useEffect, useState } from 'react';
+import { supabase } from './lib/supabase';
+
+export default function AuthGate({ children }) {
+  const [session, setSession] = useState(null);
+  const [profile, setProfile] = useState(null);
+  const [mode, setMode] = useState('login');
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState('');
+  const [form, setForm] = useState({ full_name: '', email: '', password: '', matric_number: '', level: '' });
+
+  useEffect(() => {
+    if (!supabase) return;
+    supabase.auth.getSession().then(({ data }) => setSession(data.session));
+    const { data: listener } = supabase.auth.onAuthStateChange((_event, next) => setSession(next));
+    return () => listener.subscription.unsubscribe();
+  }, []);
+
+  useEffect(() => {
+    if (!session?.user || !supabase) { setProfile(null); return; }
+    let active = true;
+    supabase.from('fuoye_profiles').select('full_name,email,matric_number,level,role')
+      .eq('id', session.user.id).single()
+      .then(({ data, error }) => { if (active && !error) setProfile(data); });
+    return () => { active = false; };
+  }, [session]);
+
+  const change = (e) => setForm({ ...form, [e.target.name]: e.target.value });
+  const submit = async (e) => {
+    e.preventDefault();
+    if (!supabase) return;
+    setBusy(true); setMessage('');
+    try {
+      if (mode === 'signup') {
+        const { data, error } = await supabase.auth.signUp({
+          email: form.email.trim(),
+          password: form.password,
+          options: { data: { full_name: form.full_name.trim(), matric_number: form.matric_number.trim(), level: form.level } }
+        });
+        if (error) throw error;
+        setMessage(data.session ? 'Account created. You can now enter the hub.' : 'Account created. Check your email to confirm your address, then sign in.');
+        if (!data.session) setMode('login');
+      } else {
+        const { error } = await supabase.auth.signInWithPassword({ email: form.email.trim(), password: form.password });
+        if (error) throw error;
+      }
+    } catch (error) { setMessage(error.message || 'Something went wrong. Please try again.'); }
+    finally { setBusy(false); }
+  };
+
+  if (!supabase) return <div className="auth-screen"><div className="auth-card"><div className="logo">M<span>.</span></div><p className="auth-kicker">FUOYE MICRO HUB</p><h1>Almost ready.</h1><p>Supabase connection settings are missing from this Netlify site. Add the two Vite environment variables and redeploy to activate accounts.</p><code>VITE_SUPABASE_URL</code><code>VITE_SUPABASE_PUBLISHABLE_KEY</code></div></div>;
+  if (session) return <><div className="account-strip"><span>Signed in{profile?.full_name ? `, ${profile.full_name}` : ''} · FUOYE Microbiology</span><button onClick={() => supabase.auth.signOut()}>Sign out</button></div>{children}</>;
+
+  return <div className="auth-screen"><form className="auth-card" onSubmit={submit}>
+    <div className="logo">M<span>.</span></div><p className="auth-kicker">FEDERAL UNIVERSITY OYE-EKITI</p>
+    <h1>{mode === 'login' ? 'Welcome back.' : 'Join your department.'}</h1>
+    <p className="auth-sub">{mode === 'login' ? 'Sign in to continue to your academic space.' : 'Create your student account to access the hub.'}</p>
+    {mode === 'signup' && <>
+      <label>Full name<input name="full_name" value={form.full_name} onChange={change} required placeholder="Your full name" /></label>
+      <label>Matric number <span className="optional">(optional)</span><input name="matric_number" value={form.matric_number} onChange={change} placeholder="e.g. MCB/..." /></label>
+      <label>Current level<select name="level" value={form.level} onChange={change}><option value="">Select level</option><option>100 Level</option><option>200 Level</option><option>300 Level</option><option>400 Level</option><option>500 Level</option><option>Postgraduate</option></select></label>
+    </>}
+    <label>Email address<input type="email" name="email" value={form.email} onChange={change} required placeholder="you@example.com" autoComplete="email" /></label>
+    <label>Password<input type="password" name="password" value={form.password} onChange={change} required minLength="8" placeholder="At least 8 characters" autoComplete={mode === 'login' ? 'current-password' : 'new-password'} /></label>
+    {message && <p className="auth-message" role="status">{message}</p>}
+    <button className="auth-submit" disabled={busy}>{busy ? 'Please wait…' : mode === 'login' ? 'Sign in to the hub →' : 'Create student account →'}</button>
+    <p className="auth-switch">{mode === 'login' ? "New to the hub?" : 'Already have an account?'} <button type="button" onClick={() => { setMode(mode === 'login' ? 'signup' : 'login'); setMessage(''); }}> {mode === 'login' ? 'Create an account' : 'Sign in'}</button></p>
+    <small className="auth-foot">Lecturer and departmental-admin access is granted separately by an authorised administrator.</small>
+  </form></div>;
+}
