@@ -7,6 +7,7 @@ export default function AuthGate({ children }) {
   const [mode, setMode] = useState('login');
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [form, setForm] = useState({ full_name: '', email: '', password: '', matric_number: '', level: '' });
 
   useEffect(() => {
@@ -61,7 +62,7 @@ export default function AuthGate({ children }) {
       <label>Current level<select name="level" value={form.level} onChange={change}><option value="">Select level</option><option>100 Level</option><option>200 Level</option><option>300 Level</option><option>400 Level</option><option>500 Level</option><option>Postgraduate</option></select></label>
     </>}
     <label>Email address<input type="email" name="email" value={form.email} onChange={change} required placeholder="you@example.com" autoComplete="email" /></label>
-    <label>Password<input type="password" name="password" value={form.password} onChange={change} required minLength="8" placeholder="At least 8 characters" autoComplete={mode === 'login' ? 'current-password' : 'new-password'} /></label>
+    <label>Password<div className="password-field"><input type={showPassword ? 'text' : 'password'} name="password" value={form.password} onChange={change} required minLength="8" placeholder="At least 8 characters" autoComplete={mode === 'login' ? 'current-password' : 'new-password'} /><button className="password-toggle" type="button" onClick={() => setShowPassword((visible) => !visible)} aria-label={showPassword ? 'Hide password' : 'Show password'} aria-pressed={showPassword}>{showPassword ? 'Hide' : 'Show'}</button></div></label>
     {message && <p className="auth-message" role="status">{message}</p>}
     <button className="auth-submit" disabled={busy}>{busy ? 'Please wait…' : mode === 'login' ? 'Sign in to the hub →' : 'Create student account →'}</button>
     <p className="auth-switch">{mode === 'login' ? "New to the hub?" : 'Already have an account?'} <button type="button" onClick={() => { setMode(mode === 'login' ? 'signup' : 'login'); setMessage(''); }}> {mode === 'login' ? 'Create an account' : 'Sign in'}</button></p>
