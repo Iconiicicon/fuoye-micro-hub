@@ -1,1 +1,24 @@
 .auth-screen{min-height:100vh;background:radial-gradient(circle at 80% 10%,#e7efdc 0,transparent 32%),#f5f7f5;display:grid;place-items:center;padding:24px}.auth-card{width:min(100%,440px);background:#fff;border:1px solid #e5ece6;border-radius:16px;padding:34px;box-shadow:0 20px 60px #16392e12}.auth-card .logo{margin-bottom:24px}.auth-kicker{font-size:9px;letter-spacing:1.5px;font-weight:800;color:#829589}.auth-card h1{font:800 29px Manrope,sans-serif;color:#17372c;margin:8px 0}.auth-sub,.auth-card>p:not(.auth-kicker){font-size:12px;line-height:1.65;color:#78877d}.auth-card label{display:grid;gap:7px;margin-top:15px;font-size:10px;font-weight:700;color:#52665a}.auth-card input,.auth-card select{width:100%;padding:12px;border:1px solid #dfe8e1;border-radius:7px;background:#fff;color:#233b2f;font-size:12px;outline-color:#88a76e}.auth-card .optional{font-weight:400;color:#96a39a}.auth-submit{width:100%;margin-top:22px;border:0;border-radius:7px;background:#17392e;color:#fff;padding:14px;font-size:12px;font-weight:700}.auth-submit:disabled{opacity:.6}.auth-message{background:#f3f6ed;padding:10px;border-radius:6px;font-size:11px;color:#4c684c;line-height:1.5}.auth-switch{text-align:center;margin:18px 0 0;font-size:11px;color:#7e8c82}.auth-switch button{border:0;background:transparent;color:#4c704a;font-weight:700}.auth-foot{display:block;text-align:center;margin-top:20px;color:#9aa69d;font-size:9px;line-height:1.5}.account-strip{background:#102b25;color:#eaf1ed;display:flex;justify-content:flex-end;align-items:center;gap:18px;padding:9px 4%;font-size:10px}.account-strip button{border:1px solid #698075;background:transparent;color:white;border-radius:5px;padding:6px 10px;font-size:10px}.role{display:none!important}@media(max-width:700px){.auth-card{padding:25px 21px}.account-strip{font-size:9px;padding:8px 12px}}
+
+/* FUOYE MICRO HUB login refresh */
+.auth-screen{position:relative;isolation:isolate;overflow:hidden;min-height:100svh;background:radial-gradient(ellipse at 14% 12%,rgba(129,171,116,.38),transparent 30%),radial-gradient(ellipse at 88% 82%,rgba(52,112,87,.34),transparent 32%),linear-gradient(135deg,#0b211c 0%,#15392e 48%,#102a24 100%);padding:28px 20px}
+.auth-screen::before,.auth-screen::after{content:"";position:absolute;pointer-events:none;z-index:-1}
+.auth-screen::before{width:520px;height:520px;right:-190px;top:-210px;border:1px solid rgba(225,242,220,.13);border-radius:50%;box-shadow:0 0 0 42px rgba(225,242,220,.025),0 0 0 88px rgba(225,242,220,.02),0 0 100px rgba(153,198,133,.12)}
+.auth-screen::after{inset:0;opacity:.14;background-image:radial-gradient(rgba(231,245,225,.7) .7px,transparent .7px);background-size:23px 23px;mask-image:linear-gradient(115deg,#000,transparent 72%)}
+.auth-card{position:relative;z-index:1;width:min(100%,460px);padding:38px;background:rgba(255,255,255,.97);border:1px solid rgba(255,255,255,.65);border-radius:20px;box-shadow:0 28px 90px rgba(0,0,0,.28)}
+.auth-card .logo{display:grid;place-items:center;width:48px;height:48px;margin-bottom:22px;border-radius:14px;background:#17392e;color:#fff;font-size:25px;font-weight:900;box-shadow:0 8px 20px rgba(23,57,46,.2)}
+.auth-card .logo span{color:#a9ce8c}
+.auth-kicker{letter-spacing:1.7px;color:#6d876f}
+.auth-card h1{font-size:31px;letter-spacing:-.8px}
+.auth-sub{max-width:340px}
+.auth-card input,.auth-card select{min-height:44px;padding:12px 13px;font-size:13px;border-radius:9px;transition:border-color .18s,box-shadow .18s}
+.auth-card input:focus,.auth-card select:focus{border-color:#73966c;box-shadow:0 0 0 3px rgba(115,150,108,.13);outline:none}
+.password-field{position:relative;display:flex;align-items:center}
+.password-field input{padding-right:66px}
+.password-toggle{position:absolute;right:9px;top:50%;transform:translateY(-50%);border:0;border-radius:6px;background:#eef3ec;color:#365a3e;padding:7px 9px;font-size:10px;font-weight:800;cursor:pointer}
+.password-toggle:hover{background:#e1ebdd}
+.auth-submit{min-height:46px;border-radius:9px;background:linear-gradient(110deg,#17392e,#285a43);box-shadow:0 8px 18px rgba(23,57,46,.16);cursor:pointer;transition:transform .18s,box-shadow .18s}
+.auth-submit:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 11px 22px rgba(23,57,46,.22)}
+.auth-switch button{cursor:pointer}
+@media(max-width:700px){.auth-card{padding:28px 22px;border-radius:17px}.auth-card h1{font-size:28px}}
+@media(prefers-reduced-motion:reduce){.auth-card input,.auth-card select,.auth-submit{transition:none}}
