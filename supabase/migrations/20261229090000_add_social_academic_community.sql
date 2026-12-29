@@ -66,8 +66,15 @@ create policy "Signed-in users read forum replies" on public.fuoye_forum_replies
 create policy "Signed-in users add forum replies" on public.fuoye_forum_replies for insert to authenticated with check (created_by=(select auth.uid()) and exists(select 1 from public.fuoye_forum_threads t where t.id=thread_id));
 create policy "Authors and admins delete forum replies" on public.fuoye_forum_replies for delete to authenticated using (created_by=(select auth.uid()) or exists(select 1 from public.fuoye_profiles p where p.id=(select auth.uid()) and p.role='department_admin'));
 insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)
-values ('fuoye-community-media','fuoye-community-media',true,26214400,array['image/jpeg','image/png','image/webp','image/gif','video/mp4','video/webm'])
-on conflict (id) do update set public=true,file_size_limit=26214400,allowed_mime_types=excluded.allowed_mime_types;
-create policy "Community media is publicly viewable" on storage.objects for select using (bucket_id='fuoye-community-media');
+values ('fuoye-community-media','fuoye-community-media',false,26214400,array['image/jpeg','image/png','image/webp','image/gif','video/mp4','video/webm'])
+on conflict (id) do update set public=false,file_size_limit=26214400,allowed_mime_types=excluded.allowed_mime_types;
+create policy "Published community media is readable" on storage.objects for select to authenticated using (
+ bucket_id='fuoye-community-media' and (
+  (storage.foldername(name))[1]=(select auth.uid())::text
+  or exists(select 1 from public.fuoye_profiles p where p.id=(select auth.uid()) and p.role='department_admin')
+  or exists(select 1 from public.fuoye_campus_events e where e.media_path=name and e.status='published')
+  or exists(select 1 from public.fuoye_local_updates u where u.media_path=name and u.status='published')
+ )
+);
 create policy "Signed-in users upload own community media" on storage.objects for insert to authenticated with check (bucket_id='fuoye-community-media' and (storage.foldername(name))[1]=(select auth.uid())::text);
 create policy "Owners and admins delete community media" on storage.objects for delete to authenticated using (bucket_id='fuoye-community-media' and ((storage.foldername(name))[1]=(select auth.uid())::text or exists(select 1 from public.fuoye_profiles p where p.id=(select auth.uid()) and p.role='department_admin')));
