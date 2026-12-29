@@ -1,5 +1,4 @@
 import React,{useEffect,useMemo,useRef,useState}from'react';
-import './cbt.css';
 
 const EMPTY_FORM={course_id:'',question_text:'',A:'',B:'',C:'',D:'',correct_option:'A',topic:'',explanation:''};
 const formatTime=value=>{const n=Math.max(0,Number(value)||0);return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')};
