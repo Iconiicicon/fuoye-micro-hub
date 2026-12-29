@@ -5,6 +5,7 @@ export default function AuthGate({ children }) {
   const [session, setSession] = useState(null);
   const [profile, setProfile] = useState(null);
   const [mode, setMode] = useState('login');
+  const [loginType, setLoginType] = useState('student');
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -42,8 +43,23 @@ export default function AuthGate({ children }) {
         setMessage(data.session ? 'Account created. You can now enter the hub.' : 'Account created. Check your email to confirm your address, then sign in.');
         if (!data.session) setMode('login');
       } else {
-        const { error } = await supabase.auth.signInWithPassword({ email: form.email.trim(), password: form.password });
+        const { data, error } = await supabase.auth.signInWithPassword({ email: form.email.trim(), password: form.password });
         if (error) throw error;
+        const { data: account, error: profileError } = await supabase.from('fuoye_profiles')
+          .select('role').eq('id', data.user.id).single();
+        if (profileError) {
+          await supabase.auth.signOut();
+          throw new Error('We could not verify your account role. Please try again or contact the department administrator.');
+        }
+        const allowed = loginType === 'admin'
+          ? account?.role === 'department_admin'
+          : account?.role === 'student';
+        if (!allowed) {
+          await supabase.auth.signOut();
+          throw new Error(loginType === 'admin'
+            ? 'This account does not have department administrator access. Please use Student Login or contact the department.'
+            : 'This is not a student account. Please use Admin Login or contact the department.');
+        }
       }
     } catch (error) { setMessage(error.message || 'Something went wrong. Please try again.'); }
     finally { setBusy(false); }
@@ -54,8 +70,12 @@ export default function AuthGate({ children }) {
 
   return <div className="auth-screen"><form className="auth-card" onSubmit={submit}>
     <div className="logo">M<span>.</span></div><p className="auth-kicker">FEDERAL UNIVERSITY OYE-EKITI</p>
-    <h1>{mode === 'login' ? 'Welcome back.' : 'Join your department.'}</h1>
-    <p className="auth-sub">{mode === 'login' ? 'Sign in to continue to your academic space.' : 'Create your student account to access the hub.'}</p>
+    {mode === 'login' && <div className="auth-login-types" role="group" aria-label="Choose account type">
+      <button type="button" className={loginType === 'student' ? 'active' : ''} onClick={() => { setLoginType('student'); setMessage(''); }}>Student Login</button>
+      <button type="button" className={loginType === 'admin' ? 'active' : ''} onClick={() => { setLoginType('admin'); setMessage(''); }}>Admin Login</button>
+    </div>}
+    <h1>{mode === 'login' ? (loginType === 'admin' ? 'Administrator access.' : 'Welcome back.') : 'Join your department.'}</h1>
+    <p className="auth-sub">{mode === 'login' ? '{loginType === 'admin' ? 'Sign in to manage the FUOYE Micro Hub.' : 'Sign in to continue to your student academic space.'}' : 'Create your student account to access the hub.'}</p>
     {mode === 'signup' && <>
       <label>Full name<input name="full_name" value={form.full_name} onChange={change} required placeholder="Your full name" /></label>
       <label>Matric number <span className="optional">(optional)</span><input name="matric_number" value={form.matric_number} onChange={change} placeholder="e.g. MCB/..." /></label>
@@ -64,7 +84,7 @@ export default function AuthGate({ children }) {
     <label>Email address<input type="email" name="email" value={form.email} onChange={change} required placeholder="you@example.com" autoComplete="email" /></label>
     <label>Password<div className="password-field"><input type={showPassword ? 'text' : 'password'} name="password" value={form.password} onChange={change} required minLength="8" placeholder="At least 8 characters" autoComplete={mode === 'login' ? 'current-password' : 'new-password'} /><button className="password-toggle" type="button" onClick={() => setShowPassword((visible) => !visible)} aria-label={showPassword ? 'Hide password' : 'Show password'} aria-pressed={showPassword}>{showPassword ? 'Hide' : 'Show'}</button></div></label>
     {message && <p className="auth-message" role="status">{message}</p>}
-    <button className="auth-submit" disabled={busy}>{busy ? 'Please wait…' : mode === 'login' ? 'Sign in to the hub →' : 'Create student account →'}</button>
+    <button className="auth-submit" disabled={busy}>{busy ? 'Please wait…' : mode === 'login' ? (loginType === 'admin' ? 'Sign in as administrator →' : 'Sign in as student →') : 'Create student account →'}</button>
     <p className="auth-switch">{mode === 'login' ? "New to the hub?" : 'Already have an account?'} <button type="button" onClick={() => { setMode(mode === 'login' ? 'signup' : 'login'); setMessage(''); }}> {mode === 'login' ? 'Create an account' : 'Sign in'}</button></p>
     <small className="auth-foot">Lecturer and departmental-admin access is granted separately by an authorised administrator.</small>
   </form></div>;
