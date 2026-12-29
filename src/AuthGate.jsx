@@ -75,7 +75,7 @@ export default function AuthGate({ children }) {
       <button type="button" className={loginType === 'admin' ? 'active' : ''} onClick={() => { setLoginType('admin'); setMessage(''); }}>Admin Login</button>
     </div>}
     <h1>{mode === 'login' ? (loginType === 'admin' ? 'Administrator access.' : 'Welcome back.') : 'Join your department.'}</h1>
-    <p className="auth-sub">{mode === 'login' ? '{loginType === 'admin' ? 'Sign in to manage the FUOYE Micro Hub.' : 'Sign in to continue to your student academic space.'}' : 'Create your student account to access the hub.'}</p>
+    <p className="auth-sub">{mode === 'login' ? (loginType === 'admin' ? 'Sign in to manage the FUOYE Micro Hub.' : 'Sign in to continue to your student academic space.') : 'Create your student account to access the hub.'}</p>
     {mode === 'signup' && <>
       <label>Full name<input name="full_name" value={form.full_name} onChange={change} required placeholder="Your full name" /></label>
       <label>Matric number <span className="optional">(optional)</span><input name="matric_number" value={form.matric_number} onChange={change} placeholder="e.g. MCB/..." /></label>
