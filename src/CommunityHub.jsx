@@ -8,7 +8,7 @@ function mediaUrl(supabase, path) {
   return supabase.storage.from('fuoye-community-media').getPublicUrl(path).data.publicUrl;
 }
 
-function CommunityHub({ supabase, session, profile, isAdmin, section = 'Campus Events' }) {
+function CommunityHub({ supabase, session, profile, isAdmin, section = 'Campus Events', onNavigate }) {
   const [events, setEvents] = useState([]);
   const [updates, setUpdates] = useState([]);
   const [threads, setThreads] = useState([]);
@@ -148,7 +148,7 @@ function CommunityHub({ supabase, session, profile, isAdmin, section = 'Campus E
     <div className="panelhead"><div><small>FUOYE MICROBIOLOGY · CONNECT & LEARN</small><h3>{section}</h3></div><b className="tag">COMMUNITY SPACE</b></div>
     <p className="intro">A shared space for departmental activities, useful campus updates and course-based conversations. Be respectful, accurate and considerate of other students.</p>
     <div className="community-tabs" role="tablist" aria-label="Community sections">
-      {['Campus Events', "What's Happening", 'Academic Forum'].map((tab, index) => <button type="button" key={tab} className={section === tab ? 'active' : ''} onClick={() => window.dispatchEvent(new CustomEvent('fuoye-community-tab', { detail: tab }))}>{['▦','⌖','◎'][index]} {tab}</button>)}
+      {['Campus Events', "What's Happening", 'Academic Forum'].map((tab, index) => <button type="button" key={tab} className={section === tab ? 'active' : ''} onClick={() => onNavigate?.(tab)}>{['▦','⌖','◎'][index]} {tab}</button>)}
     </div>
     {message && <p className="community-message" role="status">{message}</p>}
     {error && <p className="community-error" role="alert">{error}</p>}
