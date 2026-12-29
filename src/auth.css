@@ -170,3 +170,29 @@
 .cbt-raw-text summary{cursor:pointer;font-weight:800}
 .cbt-raw-text pre{max-height:260px;overflow:auto;white-space:pre-wrap;padding:12px;border-radius:8px;background:#f4f7f2;font-size:10px;line-height:1.5}
 @media(max-width:650px){.cbt-import-options{grid-template-columns:1fr}.cbt-import-question{padding:11px}}
+
+
+/* FUOYE Micro Hub — simple light-green authentication */
+.auth-screen{background:#eef5eb!important;background-image:none!important}
+.auth-screen::before,.auth-screen::after{display:none!important;background-image:none!important;box-shadow:none!important}
+.auth-card{background:#fff!important;border:1px solid #dce8d7!important;border-radius:12px!important;box-shadow:0 8px 28px rgba(42,69,43,.07)!important}
+.auth-card .logo{background:#dcebd6!important;color:#355b36!important;box-shadow:none!important;border-radius:9px!important}
+.auth-card .logo span{color:#557d50!important}
+.auth-kicker{color:#607c5c!important;letter-spacing:1.1px!important}
+.auth-card h1{color:#2a3e2d!important;letter-spacing:-.4px!important}
+.auth-sub,.auth-card>p:not(.auth-kicker){color:#68796c!important}
+.auth-card label{color:#526653!important}
+.auth-card input,.auth-card select{border-color:#dce7d8!important;border-radius:7px!important}
+.auth-card input:focus,.auth-card select:focus{border-color:#83a77a!important;box-shadow:0 0 0 3px rgba(111,153,101,.12)!important}
+.auth-submit{background:#557d50!important;border-radius:7px!important;box-shadow:none!important}
+.auth-submit:hover:not(:disabled){transform:none!important;box-shadow:none!important;background:#466d42!important}
+.auth-login-types{background:#f1f6ee!important;border-color:#e0eadb!important}
+.auth-login-types button.active{background:#dcebd6!important;color:#355b36!important;box-shadow:none!important}
+.auth-divider{display:flex;align-items:center;gap:12px;margin:18px 0 12px;color:#9aa79a;font-size:9px;font-weight:700;letter-spacing:1px}
+.auth-divider::before,.auth-divider::after{content:"";height:1px;flex:1;background:#e5ece2}
+.google-submit{width:100%;min-height:45px;display:flex;align-items:center;justify-content:center;gap:11px;border:1px solid #dce5d9;border-radius:7px;background:#fff;color:#344638;font-size:12px;font-weight:650;cursor:pointer}
+.google-submit:hover{background:#f8fbf6;border-color:#bfcfba}
+.google-submit:disabled{opacity:.6;cursor:not-allowed}
+.google-mark{width:20px;height:20px;display:grid;place-items:center;border:1px solid #e4e8e3;border-radius:50%;color:#4285f4;font-weight:800;font-size:13px;background:#fff}
+.auth-message{background:#f1f6ee!important;color:#4e6d49!important}
+.auth-foot{color:#879486!important}
