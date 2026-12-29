@@ -1,6 +1,6 @@
 import React,{useEffect,useMemo,useState} from 'react';
 
-const levels=['100 Level','200 Level','300 Level','400 Level','500 Level','Postgraduate'];
+const levels=['100 Level','200 Level','300 Level','400 Level'];
 const semesters=['First Semester','Second Semester'];
 
 export default function CourseManagement({supabase}){
