@@ -192,3 +192,14 @@ header{background:#fff;border-bottom-color:var(--hub-border)}
 .tag,.hod-label{background:#edf4eb!important;color:#033f00!important}
 .staff-area{background:#f1f6ef!important;color:#315b2d!important}
 .add{color:#033f00!important;border-color:#b9cfb3!important}
+
+/* FUOYE Micro Hub web-push notification controls */
+.push-settings{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 20px;margin:18px 0;border:1px solid #dbe7dc;border-radius:14px;background:#f5f8f4}
+.push-settings>div{min-width:0}
+.push-settings small{display:block;margin-bottom:6px;color:#47734a;font-size:10px;font-weight:800;letter-spacing:.12em}
+.push-settings b{display:block;color:#18351a;font-size:14px}
+.push-settings p{margin:5px 0 0;color:#617064;font-size:12px;line-height:1.5}
+.push-toggle{flex:0 0 auto;border:0;border-radius:9px;background:#033f00;color:#fff;padding:11px 15px;font-size:12px;font-weight:800;cursor:pointer}
+.push-toggle:disabled{opacity:.5;cursor:not-allowed}
+.push-message{margin:10px 0 16px;padding:11px 14px;border-radius:9px;background:#edf5ed;color:#214b25;font-size:13px;line-height:1.5}
+@media(max-width:620px){.push-settings{align-items:stretch;flex-direction:column}.push-toggle{width:100%}}
