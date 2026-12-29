@@ -214,3 +214,12 @@ header{background:#fff;border-bottom-color:var(--hub-border)}
 .announcement-read-state.is-unread{background:#e8f1e3;color:#033f00}
 .announcement-read-state.is-read{background:#f0f2ef;color:#78847a}
 @media(max-width:520px){.announcement-history-bar{align-items:flex-start;flex-direction:column}.announcement-history-bar button{width:100%}}
+
+
+/* Announcement history filters */
+.announcement-filter-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 16px}
+.announcement-filter-tabs button{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border:1px solid #dce8d7;border-radius:999px;background:#fff;color:#526b54;font-size:12px;font-weight:700;cursor:pointer}
+.announcement-filter-tabs button span{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#edf4e9;color:#466c42;font-size:10px}
+.announcement-filter-tabs button.active{background:#033f00;color:#fff;border-color:#033f00}
+.announcement-filter-tabs button.active span{background:rgba(255,255,255,.18);color:#fff}
+.announcement-filter-tabs button:focus-visible{outline:3px solid #a9cba2;outline-offset:2px}
