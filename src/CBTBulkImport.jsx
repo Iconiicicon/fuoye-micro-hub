@@ -5,6 +5,24 @@ import { createWorker } from 'tesseract.js';
 pdfjsLib.GlobalWorkerOptions.workerSrc = new URL('pdfjs-dist/build/pdf.worker.min.mjs',import.meta.url).toString();
 
 const shuffle = a => [...a].sort(()=>Math.random()-.5);
+function pageTextFromItems(items){
+ const lines=[];
+ let line='',lastY=null;
+ for(const item of items){
+  const value=(item.str||'').trim();
+  if(!value)continue;
+  const y=item.transform?.[5]??null;
+  if(lastY!==null&&y!==null&&Math.abs(y-lastY)>2){
+   if(line.trim())lines.push(line.trim());
+   line='';
+  }
+  line+=(line?' ':'')+value;
+  if(item.hasEOL){if(line.trim())lines.push(line.trim());line='';}
+  lastY=y;
+ }
+ if(line.trim())lines.push(line.trim());
+ return lines.join('\n');
+}
 const normalise = s => s.replace(/\r/g,'\n').replace(/[\t ]+/g,' ').replace(/\n{3,}/g,'\n\n').trim();
 function parseQuestions(raw){
  const text=normalise(raw).replace(/([^\n])\s+([A-D])[.)]\s+/g,'$1\n$2) ');
@@ -38,7 +56,7 @@ export default function CBTBulkImport({supabase,session,courses,onImported}){
     for(let p=1;p<=pdf.numPages;p++){
      setStage('Reading PDF page '+p+' of '+pdf.numPages+'…');
      const page=await pdf.getPage(p);const tc=await page.getTextContent();
-     pages.push(tc.items.map(x=>x.str).join(' '));
+     pages.push(pageTextFromItems(tc.items));
     }
     text=pages.join('\n');
     if(text.replace(/\s/g,'').length<80){
