@@ -82,7 +82,7 @@ Deno.serve(async (request: Request) => {
           JSON.stringify({
             title: announcement.title,
             body: String(announcement.body || '').slice(0, 180),
-            url: "/",
+            url: "/?section=Announcements",
             tag: "fuoye-announcement-" + announcement.id,
           }),
           {
