@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { supabase } from './lib/supabase';
+import TimetableDocumentManager from './TimetableDocumentManager.jsx';
 
 const emptyForm = { course_id: '', exam_date: '', start_time: '09:00', end_time: '12:00', venue: '', level: 'All Levels', academic_year: '2026/2027', semester: 'First Semester', notes: '' };
 const levels = ['100 Level', '200 Level', '300 Level', '400 Level', '500 Level', 'Postgraduate'];
@@ -131,7 +132,8 @@ export default function ExamTimetable({ profile, session }) {
       <div><small>OFFICIAL EXAMINATION SCHEDULE</small><h3>Examination timetable</h3></div>
       <b className="tag">{isAdmin ? 'ADMIN CONTROL' : 'STUDENT VIEW'}</b>
     </div>
-    <p className="intro">Check your examination dates, times, venues and course details. Only schedules published by the department appear in the student timetable.</p>
+    <p className="intro">Access official lecture timetable documents and check examination dates, times, venues and course details. Only schedules published by the department appear to students.</p>
+    <TimetableDocumentManager isAdmin={isAdmin} session={session}/>
     {isAdmin && <div className="exam-admin-bar"><div><b>Timetable management</b><small>New entries are saved as drafts until you publish them.</small></div><button type="button" className="add" onClick={() => { if (formOpen) resetForm(); else { setEditingId(null); setForm(emptyForm); setFormOpen(true); } }}>{formOpen ? 'Close form' : '+ Add examination'}</button></div>}
     {isAdmin && formOpen && <form className="profile-form exam-form" onSubmit={saveExam}>
       <h3>{editingId ? 'Edit examination' : 'Add an examination'}</h3>
