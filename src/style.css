@@ -104,3 +104,14 @@
 .directory-source:hover{text-decoration:underline}
 @media(max-width:900px){.home-hero .herotext{width:65%;padding:32px 28px}.home-art{width:38%}.science-orbit{transform:scale(.84)}}
 @media(max-width:700px){.home-hero{min-height:0}.home-hero .herotext{width:100%;padding:28px 22px 42px}.home-hero .herotext h2{font-size:36px}.home-art{display:none}.home-highlights{grid-template-columns:1fr}.home-highlights>div{min-height:70px}.directory-grid{grid-template-columns:1fr}.directory-tools{flex-direction:column}.directory-tools select{width:100%}}
+
+
+/* Sidebar navigation: independent vertical scrolling */
+.sidebar{height:100dvh;min-height:0;overflow:hidden}
+.sidebar nav{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;align-content:start;grid-auto-rows:min-content;padding:0 5px 12px 0;scrollbar-width:thin;scrollbar-color:#557366 transparent}
+.sidebar nav::-webkit-scrollbar{width:5px}
+.sidebar nav::-webkit-scrollbar-track{background:transparent}
+.sidebar nav::-webkit-scrollbar-thumb{background:#557366;border-radius:10px}
+.sidebar nav button{flex:0 0 43px;min-height:43px}
+.sidebar .sidebottom{flex:0 0 auto;margin-top:12px}
+@media(max-height:720px){.sidebar{padding-top:18px;padding-bottom:12px}.dept{margin-top:20px;margin-bottom:18px}.help{padding:11px;margin-bottom:10px}.sidebottom>small{padding-top:10px}}
