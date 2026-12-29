@@ -27,6 +27,22 @@ export default function AuthGate({ children }) {
     return () => { active = false; };
   }, [session]);
 
+  const signInWithGoogle = async () => {
+    if (!supabase) return;
+    setBusy(true);
+    setMessage('');
+    try {
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: { redirectTo: window.location.origin }
+      });
+      if (error) throw error;
+    } catch (error) {
+      setMessage(error.message || 'Google sign-in could not be started. Please try again.');
+      setBusy(false);
+    }
+  };
+
   const change = (e) => setForm({ ...form, [e.target.name]: e.target.value });
   const submit = async (e) => {
     e.preventDefault();
@@ -83,6 +99,13 @@ export default function AuthGate({ children }) {
     </>}
     <label>Email address<input type="email" name="email" value={form.email} onChange={change} required placeholder="you@example.com" autoComplete="email" /></label>
     <label>Password<div className="password-field"><input type={showPassword ? 'text' : 'password'} name="password" value={form.password} onChange={change} required minLength="8" placeholder="At least 8 characters" autoComplete={mode === 'login' ? 'current-password' : 'new-password'} /><button className="password-toggle" type="button" onClick={() => setShowPassword((visible) => !visible)} aria-label={showPassword ? 'Hide password' : 'Show password'} aria-pressed={showPassword}>{showPassword ? 'Hide' : 'Show'}</button></div></label>
+    {mode === 'login' && loginType === 'student' && <>
+      <div className="auth-divider"><span>OR</span></div>
+      <button className="google-submit" type="button" onClick={signInWithGoogle} disabled={busy}>
+        <span className="google-mark" aria-hidden="true">G</span>
+        Continue with Google
+      </button>
+    </>}
     {message && <p className="auth-message" role="status">{message}</p>}
     <button className="auth-submit" disabled={busy}>{busy ? 'Please wait…' : mode === 'login' ? (loginType === 'admin' ? 'Sign in as administrator →' : 'Sign in as student →') : 'Create student account →'}</button>
     <p className="auth-switch">{mode === 'login' ? "New to the hub?" : 'Already have an account?'} <button type="button" onClick={() => { setMode(mode === 'login' ? 'signup' : 'login'); setMessage(''); }}> {mode === 'login' ? 'Create an account' : 'Sign in'}</button></p>
