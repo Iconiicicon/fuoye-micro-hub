@@ -81,7 +81,7 @@ Deno.serve(async (request: Request) => {
           row.subscription,
           JSON.stringify({
             title: announcement.title,
-            body: announcement.body,
+            body: String(announcement.body || '').slice(0, 180),
             url: "/",
             tag: "fuoye-announcement-" + announcement.id,
           }),
