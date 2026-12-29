@@ -67,6 +67,7 @@ export default function CBTBulkImport({supabase,session,courses,onImported}){
    setItems(parsed);setNotice(parsed.length+' question(s) extracted. Review every question and set the correct answer before importing.');
   }catch(e){setError(e?.message||'Could not read this file.')}finally{setBusy(false);setStage('')}
  };
+ const readyCount=items.filter(q=>q.correct&&q.question.trim()&&['A','B','C','D'].every(k=>Boolean(q.options[k]?.trim()))).length;
  const saveAll=async()=>{
   const ready=items.filter(q=>q.question.trim()&&['A','B','C','D'].every(k=>q.options[k]?.trim())&&q.correct);
   if(!ready.length){setError('Complete all four options and select the correct answer for at least one question.');return}
@@ -93,7 +94,7 @@ export default function CBTBulkImport({supabase,session,courses,onImported}){
     <div className="cbt-import-options">{['A','B','C','D'].map(k=><label key={k}>Option {k}<input value={q.options[k]} onChange={e=>update(i,'options',{...q.options,[k]:e.target.value})}/></label>)}</div>
     <div className="cbt-import-options"><label>Verified correct answer<select value={q.correct} onChange={e=>update(i,'correct',e.target.value)}><option value="">Select answer</option>{['A','B','C','D'].map(k=><option key={k} value={k}>Option {k}</option>)}</select></label><label>Explanation (optional)<input value={q.explanation} onChange={e=>update(i,'explanation',e.target.value)} placeholder="Why is this correct?"/></label></div>
    </article>)}
-   <button className="cbt-primary" disabled={busy||!items.length} onClick={saveAll}>{busy?'Publishing…':'Publish reviewed questions ('+items.filter(q=>q.correct&&q.question.trim()&&['A','B','C','D'].every(k=>q.options[k]?.trim())).length+')'}</button>
+   <button className="cbt-primary" disabled={busy||!items.length} onClick={saveAll}>{busy ? 'Publishing…' : `Publish reviewed questions (${readyCount})`}</button>
   </div>
   {sourceText&&<details className="cbt-raw-text"><summary>View extracted source text</summary><pre>{sourceText}</pre></details>}
  </div>
