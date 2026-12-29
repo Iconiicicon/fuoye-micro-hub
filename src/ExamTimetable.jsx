@@ -132,7 +132,7 @@ export default function ExamTimetable({ profile, session }) {
       <b className="tag">{isAdmin ? 'ADMIN CONTROL' : 'STUDENT VIEW'}</b>
     </div>
     <p className="intro">Check your examination dates, times, venues and course details. Only schedules published by the department appear in the student timetable.</p>
-    {isAdmin && <div className="exam-admin-bar"><div><b>Timetable management</b><small>New entries are saved as drafts until you publish them.</small></div><button type="button" className="add" onClick={() => { resetForm(); setFormOpen(v => !v); }}>{formOpen ? 'Close form' : '+ Add examination'}</button></div>}
+    {isAdmin && <div className="exam-admin-bar"><div><b>Timetable management</b><small>New entries are saved as drafts until you publish them.</small></div><button type="button" className="add" onClick={() => { if (formOpen) resetForm(); else { setEditingId(null); setForm(emptyForm); setFormOpen(true); } }}>{formOpen ? 'Close form' : '+ Add examination'}</button></div>}
     {isAdmin && formOpen && <form className="profile-form exam-form" onSubmit={saveExam}>
       <h3>{editingId ? 'Edit examination' : 'Add an examination'}</h3>
       <label>Course<select required value={form.course_id} onChange={e => setForm(v => ({ ...v, course_id: e.target.value }))}><option value="">Select a course</option>{courses.map(course => <option key={course.id} value={course.id}>{course.course_code} — {course.course_title}</option>)}</select></label>
