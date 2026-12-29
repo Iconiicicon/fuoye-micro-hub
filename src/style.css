@@ -115,3 +115,63 @@
 .sidebar nav button{flex:0 0 43px;min-height:43px}
 .sidebar .sidebottom{flex:0 0 auto;margin-top:12px}
 @media(max-height:720px){.sidebar{padding-top:18px;padding-bottom:12px}.dept{margin-top:20px;margin-bottom:18px}.help{padding:11px;margin-bottom:10px}.sidebottom>small{padding-top:10px}}
+
+
+/* FUOYE Micro Hub — light green academic visual system */
+:root{color-scheme:light;--hub-green:#dcebd6;--hub-green-soft:#eef5eb;--hub-green-mid:#b9d4ae;--hub-green-strong:#547b50;--hub-ink:#24352b;--hub-muted:#68766d;--hub-border:#dfe8dc;--hub-paper:#fff;--hub-page:#f7faf6}
+html,body,#root{background:var(--hub-page);color:var(--hub-ink)}
+*,*::before,*::after{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;background-image:none!important}
+body{background:var(--hub-page)!important;color:var(--hub-ink)}
+.sidebar{background:#e8f1e4!important;color:#2b4230;border-right:1px solid #d7e4d2}
+.brand b,.brand small,.sidebar label,.sidebar nav button,.sidebar nav button span,.sidebottom>small{color:#405a43}
+.brand em{color:#547b50}
+.logo{background:#cfe2c7;color:#2e4b34;box-shadow:none}
+.dept{border-color:#cbdcc5;color:#4e694f;background:#f3f8f0}
+.dept span{background:#6e9b64}
+.sidebar nav button{border-radius:7px}
+.sidebar nav button:hover,.sidebar nav button.chosen{background:#d5e7ce!important;color:#263e2b}
+.sidebar nav button.chosen{box-shadow:inset 3px 0 #648d5a}
+.help{background:#f3f8f0!important;border-color:#d5e3cf}
+.help b,.help button{color:#3e6240}
+.help p{color:#718174}
+main{background:var(--hub-page)}
+header{background:#fff;border-bottom-color:var(--hub-border)}
+.crumb,.eyebrow,.panelhead small,.empty>small{color:#718174}
+.welcome h1,.panelhead h3,.anntext b,.quick b,.empty h3{color:#283b2d}
+.welcome h1 span{color:#5e8557}
+.hero,.home-hero{background:#dcebd6!important;color:#263c2b;box-shadow:none;border:1px solid #cfdfc9}
+.herotext h2,.home-hero .herotext h2{color:#263c2b}
+.herotext h2 i,.home-hero .herotext>small{color:#4f7549}
+.herotext p,.home-hero .herotext p{color:#536b56}
+.herotext>small{color:#52704f}
+.herotext button,.home-hero .home-hero-actions button{background:#527b4d!important;color:#fff!important;border:1px solid #527b4d!important;box-shadow:none}
+.home-hero .home-hero-actions .hero-secondary{background:#f8fbf6!important;color:#3f6140!important;border-color:#c8dac2!important}
+.hero-trust{color:#60765f}
+.home-art,.art{display:none!important}
+.herof{background:#cfdfc9!important;color:#587055}
+.stats{gap:12px}
+.stat,.panel,.home-highlights>div,.staff-profile,.course,.labcard,.resource-item,.staff-resource{background:#fff!important;border-color:var(--hub-border)!important;box-shadow:none!important}
+.stat strong{color:#2c4531}
+.symbol,.quickicon,.highlight-icon,.emptyicon,.resource-icon{background:#edf5e9!important;color:#557d50}
+.announcement,.quick{border-top-color:#edf2ea}
+.anntext p,.quick small,.intro,.staff-profile p{color:#68796c}
+.search,.directory-tools input,.directory-tools select,.course-filters select,.profile-form input,.profile-form select{border-color:#d8e4d4;background:#fff;color:#304633}
+.result{background:#e3efde!important;color:#2b4530;border:1px solid #d2e3cc}
+.result small,.result p{color:#5f765d}
+.result strong{color:#2c4931}
+.ring{border-color:#9fc494;color:#477344}
+.empty button,.ok,.staff-upload-form .auth-submit,.staff-course-form .auth-submit{background:#557d50!important;color:#fff;border:0;box-shadow:none}
+.add{background:#f4f8f1!important;color:#4f754b;border-color:#bfd2b8}
+.tag{background:#eef5e9;color:#54774f}
+.staff-profile.hod-profile{background:#f3f8f0!important;border-color:#c7d9c0!important}
+.hod-label{background:#e1eedb;color:#456c40}
+.staff-area{background:#f0f5ed;color:#60775f}
+.directory-source,.course-back{color:#527b4d}
+.profile-link{background:#edf5e9;color:#4c7248}
+.staff-course-form,.staff-upload-form,.staff-message,.exam-admin-bar,.course-state{background:#f7faf5!important;border-color:#dce8d7}
+.account-strip{background:#e6f0e2!important;color:#334b36;border-bottom:1px solid #d5e3cf}
+.account-strip button{border-color:#b7cbb0;color:#3e6040}
+.mobile-nav{background:#fff;border-top-color:#dce7d8}
+.mobile-nav button.on{color:#4d7548}
+.mobile-nav button.on b{background:#e9f3e4}
+@media(max-width:760px){.sidebar{display:none!important}}
