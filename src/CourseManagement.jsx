@@ -14,13 +14,13 @@ export default function CourseManagement({supabase}){
  const [levelFilter,setLevelFilter]=useState('All levels');
  const [semesterFilter,setSemesterFilter]=useState('All semesters');
  const [editing,setEditing]=useState(null);
- const [form,setForm]=useState({course_code:'',course_title:'',level:'100 Level',semester:'First Semester',department:'Microbiology'});
+ const [form,setForm]=useState({course_code:'',course_title:'',level:'100 Level',semester:'First Semester',credit_units:'',department:'Microbiology'});
 
  const load=async()=>{
   if(!supabase)return;
   setLoading(true);setError('');
   const [{data:courseData,error:courseError},{data:resourceData,error:resourceError}]=await Promise.all([
-   supabase.from('fuoye_courses').select('id,course_code,course_title,level,semester,department,created_at').order('level').order('course_code'),
+   supabase.from('fuoye_courses').select('id,course_code,course_title,level,semester,credit_units,department,created_at').order('level').order('course_code'),
    supabase.from('fuoye_course_resources').select('course_id')
   ]);
   if(courseError||resourceError){setError(courseError?.message||resourceError?.message||'Could not load the course catalogue.');setCourses([]);setResourceCounts({});}
@@ -40,11 +40,11 @@ export default function CourseManagement({supabase}){
   [course.course_code,course.course_title,course.department].join(' ').toLowerCase().includes(search.trim().toLowerCase())
  ),[courses,levelFilter,semesterFilter,search]);
 
- const resetForm=()=>{setEditing(null);setForm({course_code:'',course_title:'',level:'100 Level',semester:'First Semester',department:'Microbiology'});};
- const startEdit=course=>{setEditing(course.id);setForm({course_code:course.course_code||'',course_title:course.course_title||'',level:course.level||'100 Level',semester:course.semester||'First Semester',department:course.department||'Microbiology'});setMessage('');setError('');};
+ const resetForm=()=>{setEditing(null);setForm({course_code:'',course_title:'',level:'100 Level',semester:'First Semester',credit_units:'',department:'Microbiology'});};
+ const startEdit=course=>{setEditing(course.id);setForm({course_code:course.course_code||'',course_title:course.course_title||'',level:course.level||'100 Level',semester:course.semester||'First Semester',credit_units:course.credit_units??'',department:course.department||'Microbiology'});setMessage('');setError('');};
  const save=async event=>{
   event.preventDefault();setBusy(true);setError('');setMessage('');
-  const payload={course_code:form.course_code.trim().toUpperCase(),course_title:form.course_title.trim(),level:form.level,semester:form.semester,department:form.department.trim()||'Microbiology'};
+  const payload={course_code:form.course_code.trim().toUpperCase(),course_title:form.course_title.trim(),level:form.level,semester:form.semester,credit_units:form.credit_units===''?null:Number(form.credit_units),department:form.department.trim()||'Microbiology'};
   const result=editing
    ? await supabase.from('fuoye_courses').update(payload).eq('id',editing).select('id,course_code,course_title,level,semester,department,created_at').single()
    : await supabase.from('fuoye_courses').insert(payload).select('id,course_code,course_title,level,semester,department,created_at').single();
@@ -72,6 +72,7 @@ export default function CourseManagement({supabase}){
     <label>Course code<input required maxLength="24" value={form.course_code} onChange={e=>setForm(v=>({...v,course_code:e.target.value.toUpperCase()}))} placeholder="e.g. MCB 415"/></label>
     <label>Course title<input required maxLength="180" value={form.course_title} onChange={e=>setForm(v=>({...v,course_title:e.target.value}))} placeholder="Enter the official course title"/></label>
     <label>Academic level<select value={form.level} onChange={e=>setForm(v=>({...v,level:e.target.value}))}>{levels.map(level=><option key={level}>{level}</option>)}</select></label>
+    <label>Credit units<input type="number" min="0" max="30" step="1" value={form.credit_units} onChange={e=>setForm(v=>({...v,credit_units:e.target.value}))} placeholder="e.g. 3"/></label>
     <label>Semester<select value={form.semester} onChange={e=>setForm(v=>({...v,semester:e.target.value}))}>{semesters.map(semester=><option key={semester}>{semester}</option>)}</select></label>
    </div>
    <label>Department<input value={form.department} onChange={e=>setForm(v=>({...v,department:e.target.value}))} required/></label>
@@ -96,7 +97,7 @@ export default function CourseManagement({supabase}){
      <div className="resource-icon">▤</div>
      <div className="resource-info" style={{minWidth:0,flex:1}}>
       <b>{course.course_code} — {course.course_title}</b>
-      <small>{course.semester||'Semester not set'} · {course.department||'Microbiology'}</small>
+      <small>{course.semester||'Semester not set'} · {course.credit_units===null||course.credit_units===undefined?'Units pending':`${course.credit_units} credit unit${course.credit_units===1?'':'s'}`} · {course.department||'Microbiology'}</small>
       <small>{resourceCounts[course.id]||0} uploaded resource{resourceCounts[course.id]===1?'':'s'} (including drafts)</small>
      </div>
      <button type="button" onClick={()=>startEdit(course)}>Edit</button>
