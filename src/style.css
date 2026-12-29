@@ -175,3 +175,20 @@ header{background:#fff;border-bottom-color:var(--hub-border)}
 .mobile-nav button.on{color:#4d7548}
 .mobile-nav button.on b{background:#e9f3e4}
 @media(max-width:760px){.sidebar{display:none!important}}
+
+
+/* Brand colour update — primary FUOYE green */
+:root{--hub-green-primary:#033f00;--hub-green:#e5efe2;--hub-green-soft:#f2f7f0;--hub-green-mid:#c7dbc2;--hub-green-strong:#033f00}
+.sidebar nav button:hover,.sidebar nav button.chosen{background:#dce9d8!important;color:#033f00!important}
+.sidebar nav button.chosen{box-shadow:inset 3px 0 #033f00!important}
+.brand em,.help button,.help b,.directory-source,.course-back,.profile-link{color:#033f00!important}
+.dept span{background:#033f00!important}
+.herotext button,.home-hero .home-hero-actions button,.empty button,.ok,.staff-upload-form .auth-submit,.staff-course-form .auth-submit{background:#033f00!important;border-color:#033f00!important;color:#fff!important}
+.home-hero .home-hero-actions .hero-secondary{background:#fff!important;color:#033f00!important;border-color:#cbdcc7!important}
+.symbol,.quickicon,.highlight-icon,.emptyicon,.resource-icon,.mobile-nav button.on b{background:#edf4eb!important;color:#033f00!important}
+.result{background:#edf4eb!important;border-color:#d8e6d4!important}
+.result strong,.result small,.result p,.ring{color:#033f00!important}
+.ring{border-color:#8eaf87!important}
+.tag,.hod-label{background:#edf4eb!important;color:#033f00!important}
+.staff-area{background:#f1f6ef!important;color:#315b2d!important}
+.add{color:#033f00!important;border-color:#b9cfb3!important}
