@@ -26,16 +26,21 @@ const staff=[
 export default function DepartmentDirectory(){
  const [query,setQuery]=useState('');
  const [filter,setFilter]=useState('All staff');
+ const [selectedStaff,setSelectedStaff]=useState(null);
  const filtered=useMemo(()=>staff.filter(person=>{
   const text=[person.name,person.rank,person.area,person.intro].join(' ').toLowerCase();
   const matches=text.includes(query.toLowerCase());
   const level=filter==='All staff'||(filter==='Professors'&&person.rank.toLowerCase().includes('professor'))||(filter==='Lecturers'&&/lecturer|graduate assistant/i.test(person.rank))||(filter==='Other roles'&&!/professor|lecturer|graduate assistant/i.test(person.rank));
   return matches&&level;
  }),[query,filter]);
+ const profileLinks=person=>[
+  person.profileUrl&&{label:'Official FUOYE profile',url:person.profileUrl},
+  person.sourceUrl&&{label:person.sourceLabel||'Supporting profile',url:person.sourceUrl},
+  person.scholarUrl&&{label:person.scholarLabel||'Google Scholar',url:person.scholarUrl},
+  person.researchgateUrl&&{label:person.researchgateLabel||'ResearchGate',url:person.researchgateUrl},
+  person.labUrl&&{label:person.labLabel||'Research laboratory',url:person.labUrl}
+ ].filter(Boolean);
  return <section className="panel page department-directory">
-  <div className="panelhead"><div><small>PEOPLE OF THE DEPARTMENT</small><h3>Academic Staff Directory</h3></div><b className="tag">{staff.length} PROFILES</b></div>
-  <p className="intro">Meet the academic staff of the Department of Microbiology, Federal University Oye-Ekiti. Names, positions and short academic introductions are presented without photographs.</p>
-  <div className="directory-tools"><input aria-label="Search academic staff" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search by name, position or specialisation…"/><select aria-label="Filter staff" value={filter} onChange={e=>setFilter(e.target.value)}><option>All staff</option><option>Professors</option><option>Lecturers</option><option>Other roles</option></select></div>
   <style>{`
    .department-directory .directory-grid{align-items:stretch}
    .department-directory .staff-profile{display:flex;flex-direction:column;align-items:flex-start;gap:0;min-width:0}
@@ -49,25 +54,48 @@ export default function DepartmentDirectory(){
    .department-directory .staff-profile .staff-qualifications,.department-directory .staff-profile .staff-email{margin-top:2px}
    .department-directory .staff-profile .directory-source{display:inline-block;margin:3px 0 5px;line-height:1.5}
    .department-directory .staff-profile .fine{width:100%;line-height:1.55}
+   .department-directory .profile-open{margin-top:auto;padding:10px 14px;border:1px solid #cbd8d0;border-radius:10px;background:#f4f8f5;color:#173c2b;font-weight:700;cursor:pointer}
+   .department-directory .profile-back{padding:9px 13px;border:1px solid #cbd8d0;border-radius:9px;background:#fff;color:#173c2b;font-weight:700;cursor:pointer;margin-bottom:18px}
+   .department-directory .profile-detail{max-width:860px}
+   .department-directory .profile-detail-head{display:flex;align-items:center;gap:20px;margin-bottom:22px}
+   .department-directory .profile-detail-head .staff-photo{flex:0 0 auto;margin:0;width:132px;height:132px}
+   .department-directory .profile-detail h2{margin:0 0 7px;line-height:1.25}
+   .department-directory .profile-detail .staff-rank{margin-bottom:6px}
+   .department-directory .profile-detail .profile-section{padding:16px 0;border-top:1px solid #e7ece9}
+   .department-directory .profile-detail .profile-section h4{margin:0 0 8px}
+   .department-directory .profile-detail .profile-section p{line-height:1.7;margin:0}
+   .department-directory .profile-links{display:flex;flex-wrap:wrap;gap:10px 16px}
+   @media(max-width:520px){.department-directory .profile-detail-head{align-items:flex-start;gap:13px}.department-directory .profile-detail-head .staff-photo{width:88px;height:88px}.department-directory .profile-detail h2{font-size:1.15rem}}
   `}</style>
-  <div className="directory-grid">{filtered.map((person,index)=><article className={'staff-profile '+(person.hod?'hod-profile':'')} key={person.name}>
-   <div className="staff-profile-top"><span className="staff-number">{String(index+1).padStart(2,'0')}</span>{person.hod&&<span className="hod-label">HEAD OF DEPARTMENT</span>}</div>
-   {person.photoUrl&&<img className="staff-photo" src={person.photoUrl} alt={person.name+' — official FUOYE staff photograph'} loading="lazy" referrerPolicy="no-referrer"/>}
-   <h4>{person.name}</h4>
-   <strong className="staff-rank">{person.rank}</strong>
-   <span className="staff-area">{person.area}</span>
-   <p className="staff-intro">{person.intro}</p>
-   {person.qualifications&&<p className="staff-qualifications"><strong>Academic qualifications:</strong> {person.qualifications}</p>}
-   {person.email&&<p className="staff-email"><strong>FUOYE email:</strong> <a href={'mailto:'+person.email}>{person.email}</a></p>}
-   {person.profileUrl&&<a className="directory-source" href={person.profileUrl} target="_blank" rel="noreferrer">View official FUOYE profile ↗</a>}
-   {person.sourceUrl&&<a className="directory-source" href={person.sourceUrl} target="_blank" rel="noreferrer">{person.sourceLabel||'View supporting profile'} ↗</a>}
-   {person.scholarUrl&&<a className="directory-source" href={person.scholarUrl} target="_blank" rel="noreferrer">{person.scholarLabel||'View scholarly profile'} ↗</a>}
-   {person.researchgateUrl&&<a className="directory-source" href={person.researchgateUrl} target="_blank" rel="noreferrer">{person.researchgateLabel||'View ResearchGate profile'} ↗</a>}
-   {person.labUrl&&<a className="directory-source" href={person.labUrl} target="_blank" rel="noreferrer">{person.labLabel||'View research laboratory'} ↗</a>}
-   {person.verification&&<small className="fine" style={{display:'block',marginTop:10,borderTop:'1px solid #e7ece9',paddingTop:9}}>PROFILE CHECK: {person.verification}</small>}
-  </article>)}</div>
-  {filtered.length===0&&<div className="course-state">No staff profiles match your search.</div>}
-  <p className="fine">Verified profiles and provisional name leads are deliberately distinguished. Provisional entries are included so the department can complete them; they must not be treated as confirmed staff appointments. Staff names and listed positions are based on FUOYE’s public academic staff directory. The HOD designation for Prof. Gabriel-Ajobiewe reflects the department update supplied for this hub. Some short introductions are summaries of published university profiles; where no detailed biography was available, the description is limited to her or his departmental role. Please notify the department administrator if a staff title or profile needs correction.</p>
-  <div className="directory-sources"><a className="directory-source" href="https://fuoye.edu.ng/rt-department/department-of-microbiology/" target="_blank" rel="noreferrer">Department of Microbiology · FUOYE ↗</a><a className="directory-source" href="https://staff.fuoye.edu.ng/staff/department/microbiology" target="_blank" rel="noreferrer">FUOYE official staff directory ↗</a><a className="directory-source" href="https://staff.fuoye.edu.ng/public/staff_directory.php" target="_blank" rel="noreferrer">University-wide staff directory ↗</a></div>
+  {selectedStaff ? <div className="profile-detail">
+   <button type="button" className="profile-back" onClick={()=>setSelectedStaff(null)}>← Back to staff directory</button>
+   <div className="profile-detail-head">
+    {selectedStaff.photoUrl&&<img className="staff-photo" src={selectedStaff.photoUrl} alt={selectedStaff.name+' — staff photograph'} loading="lazy" referrerPolicy="no-referrer"/>}
+    <div><small>FUOYE · DEPARTMENT OF MICROBIOLOGY</small><h2>{selectedStaff.name}</h2><strong className="staff-rank">{selectedStaff.rank}</strong><span className="staff-area">{selectedStaff.area}</span>{selectedStaff.hod&&<span className="hod-label">HEAD OF DEPARTMENT</span>}</div>
+   </div>
+   <div className="profile-section"><h4>Profile and academic focus</h4><p>{selectedStaff.intro}</p></div>
+   {selectedStaff.qualifications&&<div className="profile-section"><h4>Academic qualifications</h4><p>{selectedStaff.qualifications}</p></div>}
+   {selectedStaff.email&&<div className="profile-section"><h4>Contact</h4><p><a href={'mailto:'+selectedStaff.email}>{selectedStaff.email}</a></p></div>}
+   <div className="profile-section"><h4>Academic and research links</h4>{profileLinks(selectedStaff).length?<div className="profile-links">{profileLinks(selectedStaff).map(link=><a key={link.url} href={link.url} target="_blank" rel="noreferrer">{link.label} ↗</a>)}</div>:<p>Additional verified academic links will be added when available.</p>}</div>
+   {selectedStaff.verification&&<div className="profile-section"><h4>Verification note</h4><p>{selectedStaff.verification}</p></div>}
+   <p className="fine">This profile displays information currently available in the department directory. Publication lists and additional biography details will only be added when supported by reliable academic or university sources.</p>
+  </div> : <>
+   <div className="panelhead"><div><small>PEOPLE OF THE DEPARTMENT</small><h3>Academic Staff Directory</h3></div><b className="tag">{staff.length} PROFILES</b></div>
+   <p className="intro">Meet the academic staff of the Department of Microbiology, Federal University Oye-Ekiti. Explore staff photographs, academic roles and profile summaries, with further verified details available where published.</p>
+   <div className="directory-tools"><input aria-label="Search academic staff" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search by name, position or specialisation…"/><select aria-label="Filter staff" value={filter} onChange={e=>setFilter(e.target.value)}><option>All staff</option><option>Professors</option><option>Lecturers</option><option>Other roles</option></select></div>
+   <div className="directory-grid">{filtered.map((person,index)=><article className={'staff-profile '+(person.hod?'hod-profile':'')} key={person.name}>
+    <div className="staff-profile-top"><span className="staff-number">{String(index+1).padStart(2,'0')}</span>{person.hod&&<span className="hod-label">HEAD OF DEPARTMENT</span>}</div>
+    {person.photoUrl&&<img className="staff-photo" src={person.photoUrl} alt={person.name+' — staff photograph'} loading="lazy" referrerPolicy="no-referrer"/>}
+    <h4>{person.name}</h4><strong className="staff-rank">{person.rank}</strong><span className="staff-area">{person.area}</span>
+    <p className="staff-intro">{person.intro}</p>
+    {person.qualifications&&<p className="staff-qualifications"><strong>Academic qualifications:</strong> {person.qualifications}</p>}
+    {person.email&&<p className="staff-email"><strong>FUOYE email:</strong> <a href={'mailto:'+person.email}>{person.email}</a></p>}
+    {person.verification&&<small className="fine" style={{display:'block',marginTop:10,borderTop:'1px solid #e7ece9',paddingTop:9}}>PROFILE CHECK: {person.verification}</small>}
+    <button type="button" className="profile-open" onClick={()=>setSelectedStaff(person)}>View full profile →</button>
+   </article>)}</div>
+   {filtered.length===0&&<div className="course-state">No staff profiles match your search.</div>}
+   <p className="fine">Verified profiles and provisional name leads are deliberately distinguished. Provisional entries are included so the department can complete them; they must not be treated as confirmed staff appointments. Staff names and listed positions are based on FUOYE’s public academic staff directory. The HOD designation for Prof. Gabriel-Ajobiewe reflects the department update supplied for this hub. Some short introductions are summaries of published university profiles; where no detailed biography was available, the description is limited to the departmental role. Please notify the department administrator if a staff title or profile needs correction.</p>
+   <div className="directory-sources"><a className="directory-source" href="https://fuoye.edu.ng/rt-department/department-of-microbiology/" target="_blank" rel="noreferrer">Department of Microbiology · FUOYE ↗</a><a className="directory-source" href="https://staff.fuoye.edu.ng/staff/department/microbiology" target="_blank" rel="noreferrer">FUOYE official staff directory ↗</a><a className="directory-source" href="https://staff.fuoye.edu.ng/public/staff_directory.php" target="_blank" rel="noreferrer">University-wide staff directory ↗</a></div>
+  </>}
  </section>
 }
