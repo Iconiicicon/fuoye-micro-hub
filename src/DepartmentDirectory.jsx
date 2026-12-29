@@ -36,9 +36,31 @@ export default function DepartmentDirectory(){
   <div className="panelhead"><div><small>PEOPLE OF THE DEPARTMENT</small><h3>Academic Staff Directory</h3></div><b className="tag">{staff.length} PROFILES</b></div>
   <p className="intro">Meet the academic staff of the Department of Microbiology, Federal University Oye-Ekiti. Names, positions and short academic introductions are presented without photographs.</p>
   <div className="directory-tools"><input aria-label="Search academic staff" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search by name, position or specialisation…"/><select aria-label="Filter staff" value={filter} onChange={e=>setFilter(e.target.value)}><option>All staff</option><option>Professors</option><option>Lecturers</option><option>Other roles</option></select></div>
+  <style>{`
+   .department-directory .directory-grid{align-items:stretch}
+   .department-directory .staff-profile{display:flex;flex-direction:column;align-items:flex-start;gap:0;min-width:0}
+   .department-directory .staff-profile h4{display:block;width:100%;margin:12px 0 7px;line-height:1.3;overflow-wrap:anywhere}
+   .department-directory .staff-rank{display:block;width:100%;margin:0 0 6px;font-size:.94rem;font-weight:700;line-height:1.45}
+   .department-directory .staff-area{display:block;width:100%;margin:0 0 13px;font-size:.82rem;font-weight:600;line-height:1.5;overflow-wrap:anywhere}
+   .department-directory .staff-profile>p{width:100%;margin:0 0 12px;line-height:1.65}
+   .department-directory .staff-profile .staff-qualifications,.department-directory .staff-profile .staff-email{margin-top:2px}
+   .department-directory .staff-profile .directory-source{display:inline-block;margin:3px 0 5px;line-height:1.5}
+   .department-directory .staff-profile .fine{width:100%;line-height:1.55}
+  `}</style>
   <div className="directory-grid">{filtered.map((person,index)=><article className={'staff-profile '+(person.hod?'hod-profile':'')} key={person.name}>
    <div className="staff-profile-top"><span className="staff-number">{String(index+1).padStart(2,'0')}</span>{person.hod&&<span className="hod-label">HEAD OF DEPARTMENT</span>}</div>
-   <h4>{person.name}</h4><strong>{person.rank}</strong><span className="staff-area">{person.area}</span><p>{person.intro}</p>{person.qualifications&&<p className="staff-qualifications"><strong>Academic qualifications:</strong> {person.qualifications}</p>}{person.email&&<p className="staff-email"><strong>FUOYE email:</strong> <a href={'mailto:'+person.email}>{person.email}</a></p>}{person.profileUrl&&<a className="directory-source" href={person.profileUrl} target="_blank" rel="noreferrer">View official FUOYE profile ↗</a>}{person.sourceUrl&&<a className="directory-source" href={person.sourceUrl} target="_blank" rel="noreferrer">{person.sourceLabel||'View supporting profile'} ↗</a>}{person.scholarUrl&&<a className="directory-source" href={person.scholarUrl} target="_blank" rel="noreferrer">{person.scholarLabel||'View scholarly profile'} ↗</a>}{person.researchgateUrl&&<a className="directory-source" href={person.researchgateUrl} target="_blank" rel="noreferrer">{person.researchgateLabel||'View ResearchGate profile'} ↗</a>}{person.labUrl&&<a className="directory-source" href={person.labUrl} target="_blank" rel="noreferrer">{person.labLabel||'View research laboratory'} ↗</a>}{person.verification&&<small className="fine" style={{display:'block',marginTop:10,borderTop:'1px solid #e7ece9',paddingTop:9}}>PROFILE CHECK: {person.verification}</small>}
+   <h4>{person.name}</h4>
+   <strong className="staff-rank">{person.rank}</strong>
+   <span className="staff-area">{person.area}</span>
+   <p className="staff-intro">{person.intro}</p>
+   {person.qualifications&&<p className="staff-qualifications"><strong>Academic qualifications:</strong> {person.qualifications}</p>}
+   {person.email&&<p className="staff-email"><strong>FUOYE email:</strong> <a href={'mailto:'+person.email}>{person.email}</a></p>}
+   {person.profileUrl&&<a className="directory-source" href={person.profileUrl} target="_blank" rel="noreferrer">View official FUOYE profile ↗</a>}
+   {person.sourceUrl&&<a className="directory-source" href={person.sourceUrl} target="_blank" rel="noreferrer">{person.sourceLabel||'View supporting profile'} ↗</a>}
+   {person.scholarUrl&&<a className="directory-source" href={person.scholarUrl} target="_blank" rel="noreferrer">{person.scholarLabel||'View scholarly profile'} ↗</a>}
+   {person.researchgateUrl&&<a className="directory-source" href={person.researchgateUrl} target="_blank" rel="noreferrer">{person.researchgateLabel||'View ResearchGate profile'} ↗</a>}
+   {person.labUrl&&<a className="directory-source" href={person.labUrl} target="_blank" rel="noreferrer">{person.labLabel||'View research laboratory'} ↗</a>}
+   {person.verification&&<small className="fine" style={{display:'block',marginTop:10,borderTop:'1px solid #e7ece9',paddingTop:9}}>PROFILE CHECK: {person.verification}</small>}
   </article>)}</div>
   {filtered.length===0&&<div className="course-state">No staff profiles match your search.</div>}
   <p className="fine">Verified profiles and provisional name leads are deliberately distinguished. Provisional entries are included so the department can complete them; they must not be treated as confirmed staff appointments. Staff names and listed positions are based on FUOYE’s public academic staff directory. The HOD designation for Prof. Gabriel-Ajobiewe reflects the department update supplied for this hub. Some short introductions are summaries of published university profiles; where no detailed biography was available, the description is limited to her or his departmental role. Please notify the department administrator if a staff title or profile needs correction.</p>
