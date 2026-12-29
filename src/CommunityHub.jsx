@@ -5,7 +5,7 @@ const MEDIA_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'vide
 
 function mediaUrl(supabase, path) {
   if (!path) return '';
-  return supabase.storage.from('fuoye-community-media').getPublicUrl(path).data.publicUrl;
+  return path;
 }
 
 function CommunityHub({ supabase, session, profile, isAdmin, section = 'Campus Events', onNavigate }) {
@@ -36,7 +36,13 @@ function CommunityHub({ supabase, session, profile, isAdmin, section = 'Campus E
     ]);
     const failed = eventResult.error || updateResult.error || threadResult.error || courseResult.error;
     if (failed) setError(failed.message || 'Unable to load the community space.');
-    setEvents(eventResult.data || []); setUpdates(updateResult.data || []);
+    const signRows = async (rows) => Promise.all((rows || []).map(async item => {
+      if (!item.media_path) return item;
+      const { data } = await supabase.storage.from('fuoye-community-media').createSignedUrl(item.media_path, 3600);
+      return { ...item, media_url: data?.signedUrl || null };
+    }));
+    const [eventRows, updateRows] = await Promise.all([signRows(eventResult.data), signRows(updateResult.data)]);
+    setEvents(eventRows); setUpdates(updateRows);
     setThreads(threadResult.data || []); setCourses(courseResult.data || []);
     setLoading(false);
   }, [supabase]);
@@ -140,7 +146,7 @@ function CommunityHub({ supabase, session, profile, isAdmin, section = 'Campus E
 
   const renderMedia = (item) => item.media_path ? (
     item.media_type?.startsWith('video/') ?
-      <video className="community-media" src={mediaUrl(supabase, item.media_path)} controls preload="metadata" /> :
+      <video className="community-media" src={item.media_url || ''} controls preload="metadata" /> :
       <img className="community-media" src={mediaUrl(supabase, item.media_path)} alt="Community submission" loading="lazy" />
   ) : null;
 
