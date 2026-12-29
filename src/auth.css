@@ -67,3 +67,5 @@
 .timetable-document-actions button:last-child{color:#a33d36}
 .timetable-document-actions button:disabled{opacity:.55;cursor:wait}
 @media(max-width:650px){.timetable-documents{padding:13px;margin:20px 0}.timetable-document-card{flex-wrap:wrap}.timetable-document-actions{width:100%;flex-direction:row;align-items:center;padding-left:42px}.timetable-document-actions a,.timetable-document-actions button{font-size:9px}}
+
+.auth-login-types{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:20px 0 18px;padding:5px;background:#f0f4f0;border:1px solid #e4ebe5;border-radius:10px}.auth-login-types button{border:1px solid transparent;border-radius:7px;padding:12px 10px;background:transparent;color:#607267;font-size:12px;font-weight:800;cursor:pointer;transition:all .18s}.auth-login-types button.active{background:#17392e;color:#fff;box-shadow:0 4px 12px #17392e20}.auth-login-types button:focus-visible{outline:2px solid #88a76e;outline-offset:2px}
