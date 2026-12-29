@@ -46,8 +46,8 @@ export default function CourseManagement({supabase}){
   event.preventDefault();setBusy(true);setError('');setMessage('');
   const payload={course_code:form.course_code.trim().toUpperCase(),course_title:form.course_title.trim(),level:form.level,semester:form.semester,credit_units:form.credit_units===''?null:Number(form.credit_units),department:form.department.trim()||'Microbiology'};
   const result=editing
-   ? await supabase.from('fuoye_courses').update(payload).eq('id',editing).select('id,course_code,course_title,level,semester,department,created_at').single()
-   : await supabase.from('fuoye_courses').insert(payload).select('id,course_code,course_title,level,semester,department,created_at').single();
+   ? await supabase.from('fuoye_courses').update(payload).eq('id',editing).select('id,course_code,course_title,level,semester,credit_units,department,created_at').single()
+   : await supabase.from('fuoye_courses').insert(payload).select('id,course_code,course_title,level,semester,credit_units,department,created_at').single();
   if(result.error){setError(result.error.code==='23505'?'That course code already exists.':result.error.message||'Could not save this course.');}
   else{
    setCourses(rows=>editing?rows.map(row=>row.id===editing?result.data:row).sort((a,b)=>(a.level||'').localeCompare(b.level||'')||a.course_code.localeCompare(b.course_code)):[...rows,result.data].sort((a,b)=>(a.level||'').localeCompare(b.level||'')||a.course_code.localeCompare(b.course_code)));
