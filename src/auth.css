@@ -196,3 +196,13 @@
 .google-mark{width:20px;height:20px;display:grid;place-items:center;border:1px solid #e4e8e3;border-radius:50%;color:#4285f4;font-weight:800;font-size:13px;background:#fff}
 .auth-message{background:#f1f6ee!important;color:#4e6d49!important}
 .auth-foot{color:#879486!important}
+
+
+/* Brand colour update — primary FUOYE green */
+.auth-submit{background:#033f00!important;color:#fff!important}
+.auth-submit:hover:not(:disabled){background:#022f00!important}
+.auth-login-types button.active{background:#033f00!important;color:#fff!important}
+.auth-card input:focus,.auth-card select:focus{border-color:#477a43!important;box-shadow:0 0 0 3px rgba(3,63,0,.10)!important}
+.google-submit:hover{border-color:#9fba99!important;background:#f7faf6!important}
+.auth-switch button{color:#033f00!important}
+.account-strip{background:#033f00!important}
