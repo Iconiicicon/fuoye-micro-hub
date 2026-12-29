@@ -1,5 +1,5 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
-import * as WebPush from "npm:@portable/web-push@1.5.1";
+import webpush from "npm:web-push@3.6.7";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -77,21 +77,25 @@ Deno.serve(async (request: Request) => {
 
     const results = await Promise.all((subscriptions || []).map(async (row) => {
       try {
-        const result = await WebPush.send({
-          subscription: row.subscription as WebPush.Subscription,
-          payload: JSON.stringify({
+        await webpush.sendNotification(
+          row.subscription,
+          JSON.stringify({
             title: announcement.title,
             body: announcement.body,
             url: "/",
             tag: "fuoye-announcement-" + announcement.id,
           }),
-          vapid: { subject, publicKey, privateKey },
-          ttl: 86400,
-          urgency: "high",
-        });
-        return { id: row.id, kind: result.kind };
+          {
+            TTL: 86400,
+            urgency: "high",
+            vapidDetails: { subject, publicKey, privateKey },
+          },
+        );
+        return { id: row.id, kind: "sent" };
       } catch (error) {
-        return { id: row.id, kind: "failed", message: error instanceof Error ? error.message : "Push delivery failed." };
+        const statusCode = (error as { statusCode?: number })?.statusCode;
+        if (statusCode === 404 || statusCode === 410) return { id: row.id, kind: "gone" };
+        return { id: row.id, kind: "failed" };
       }
     }));
 
