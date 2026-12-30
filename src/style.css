@@ -223,3 +223,19 @@ header{background:#fff;border-bottom-color:var(--hub-border)}
 .announcement-filter-tabs button.active{background:#033f00;color:#fff;border-color:#033f00}
 .announcement-filter-tabs button.active span{background:rgba(255,255,255,.18);color:#fff}
 .announcement-filter-tabs button:focus-visible{outline:3px solid #a9cba2;outline-offset:2px}
+
+
+/* Student push notification category preferences */
+.push-preferences{margin:14px 0 22px;padding:18px 20px;border:1px solid #dbe7dc;border-radius:14px;background:#fff}
+.push-preferences-heading small{display:block;margin-bottom:6px;color:#47734a;font-size:10px;font-weight:800;letter-spacing:.12em}
+.push-preferences-heading b{display:block;color:#18351a;font-size:14px}
+.push-preferences-heading p{margin:5px 0 0;color:#617064;font-size:12px;line-height:1.5}
+.push-preference-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
+.push-preference-options label{display:flex;align-items:flex-start;gap:10px;padding:12px;border:1px solid #e3ebe3;border-radius:10px;background:#fbfdfb;cursor:pointer}
+.push-preference-options input{width:17px;height:17px;margin:2px 0 0;accent-color:#033f00;flex:0 0 auto}
+.push-preference-options span{display:block;min-width:0}
+.push-preference-options b{display:block;color:#18351a;font-size:12px}
+.push-preference-options small{display:block;margin-top:3px;color:#718074;font-size:11px;line-height:1.4}
+.push-preferences-footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.push-preferences-footer span{color:#47734a;font-size:12px}
+@media(max-width:620px){.push-preference-options{grid-template-columns:1fr}.push-preferences{padding:15px}}
