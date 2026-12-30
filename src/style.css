@@ -453,3 +453,115 @@ html[data-theme="dark"] .profile,html[data-theme="dark"] .modal{background:#142B
 html[data-theme="dark"] .modal h3{color:#fff!important}
 html[data-theme="dark"] .modal p{color:#cbd5e1!important}
 html[data-theme="dark"] .back-to-top{background:#15803D!important;color:#fff!important}
+
+
+/* OPTION 2: Emerald + Cream — fresh, youthful academic identity */
+:root{
+ --hub-emerald:#047857;
+ --hub-emerald-bright:#059669;
+ --hub-cream:#FFFDF5;
+ --hub-cream-soft:#F5F7ED;
+ --hub-ink:#17352D;
+ --hub-muted:#64756D;
+ --hub-line:#E2E9DF;
+}
+html:not([data-theme="dark"]),html:not([data-theme="dark"]) body,
+html:not([data-theme="dark"]) #root{background:#FFFDF5!important;color:#17352D}
+html:not([data-theme="dark"]) .sidebar{background:#064E3B!important}
+html:not([data-theme="dark"]) .sidebar nav button{color:#D1FAE5!important}
+html:not([data-theme="dark"]) .sidebar nav button:hover,
+html:not([data-theme="dark"]) .sidebar nav button.chosen{background:#047857!important;color:#fff!important}
+html:not([data-theme="dark"]) .sidebar nav button.chosen{box-shadow:inset 3px 0 #A7F3D0!important}
+html:not([data-theme="dark"]) .dept span{background:#059669!important;color:#fff!important}
+html:not([data-theme="dark"]) .help{background:#ECFDF5!important;border-color:#A7F3D0!important;color:#064E3B!important}
+html:not([data-theme="dark"]) .help p,html:not([data-theme="dark"]) .help small{color:#45675A!important}
+html:not([data-theme="dark"]) .help button{color:#047857!important}
+html:not([data-theme="dark"]) header{background:#FFFDF5!important;color:#17352D!important}
+html:not([data-theme="dark"]) .welcome h1,html:not([data-theme="dark"]) .panelhead h3,
+html:not([data-theme="dark"]) .anntext b,html:not([data-theme="dark"]) .quick b,
+html:not([data-theme="dark"]) .stat strong,html:not([data-theme="dark"]) .empty h3{color:#17352D!important}
+html:not([data-theme="dark"]) .welcome h1 span,html:not([data-theme="dark"]) footer b{color:#047857!important}
+html:not([data-theme="dark"]) .crumb,html:not([data-theme="dark"]) .intro,
+html:not([data-theme="dark"]) .anntext p,html:not([data-theme="dark"]) .quick small,
+html:not([data-theme="dark"]) .stat span,html:not([data-theme="dark"]) footer{color:#64756D!important}
+html:not([data-theme="dark"]) .stat,html:not([data-theme="dark"]) .panel,
+html:not([data-theme="dark"]) .home-highlights>div,html:not([data-theme="dark"]) .course,
+html:not([data-theme="dark"]) .labcard,html:not([data-theme="dark"]) .resource-item{
+ background:#FFFFFF!important;border-color:#E2E9DF!important;color:#17352D!important
+}
+html:not([data-theme="dark"]) .home-carousel{background:linear-gradient(120deg,#ECFDF5,#D1FAE5 68%,#A7F3D0)!important;border-color:#A7F3D0!important;color:#064E3B!important}
+html:not([data-theme="dark"]) .home-carousel-copy>small{color:#047857!important}
+html:not([data-theme="dark"]) .home-carousel-copy h2{color:#064E3B!important}
+html:not([data-theme="dark"]) .home-carousel-copy p{color:#45675A!important}
+html:not([data-theme="dark"]) .home-carousel-copy>button,
+html:not([data-theme="dark"]) .herotext button,html:not([data-theme="dark"]) .empty button,
+html:not([data-theme="dark"]) .ok{background:#047857!important;color:#fff!important}
+html:not([data-theme="dark"]) .home-carousel-side{color:#047857!important;border-color:#6EE7B7!important}
+html:not([data-theme="dark"]) .home-carousel-controls button{color:#047857!important;border-color:#6EE7B7!important}
+html:not([data-theme="dark"]) .home-carousel-controls button.active{background:#047857!important}
+html:not([data-theme="dark"]) .home-customizer{background:#F0FDF4!important;border-color:#BBF7D0!important}
+html:not([data-theme="dark"]) .home-customizer-options label,
+html:not([data-theme="dark"]) .home-customize-trigger,
+html:not([data-theme="dark"]) .home-customizer-reset{background:#fff!important;color:#047857!important;border-color:#BBF7D0!important}
+html:not([data-theme="dark"]) .home-customizer-options input{accent-color:#047857}
+html:not([data-theme="dark"]) button:focus-visible,html:not([data-theme="dark"]) a:focus-visible,
+html:not([data-theme="dark"]) input:focus-visible{outline:3px solid #34D399!important;outline-offset:2px}
+
+/* Dark mode: deep evergreen surfaces with bright emerald actions */
+html[data-theme="dark"]{
+ color-scheme:dark;
+ --hub-emerald:#34D399;
+ --hub-emerald-bright:#10B981;
+ --hub-cream:#F0FDF4;
+ --hub-ink:#F0FDF4;
+ --hub-muted:#B7C9C0;
+ --hub-line:#315548;
+}
+html[data-theme="dark"],html[data-theme="dark"] body,html[data-theme="dark"] #root,
+html[data-theme="dark"] main,html[data-theme="dark"] .content{background:#0B1F19!important;color:#F0FDF4!important}
+html[data-theme="dark"] .sidebar{background:#062E24!important}
+html[data-theme="dark"] header,html[data-theme="dark"] .mobile-nav{background:#103A2E!important;color:#F0FDF4!important;border-color:#285343!important}
+html[data-theme="dark"] .sidebar nav button{color:#CDE9DC!important}
+html[data-theme="dark"] .sidebar nav button:hover,html[data-theme="dark"] .sidebar nav button.chosen{background:#075B43!important;color:#fff!important}
+html[data-theme="dark"] .sidebar nav button.chosen{box-shadow:inset 3px 0 #34D399!important}
+html[data-theme="dark"] .dept,html[data-theme="dark"] .help{background:#123F32!important;border-color:#28634D!important;color:#F0FDF4!important}
+html[data-theme="dark"] .help p,html[data-theme="dark"] .help small{color:#C4DED1!important}
+html[data-theme="dark"] .help button{color:#6EE7B7!important}
+html[data-theme="dark"] .stat,html[data-theme="dark"] .panel,html[data-theme="dark"] .home-highlights>div,
+html[data-theme="dark"] .course,html[data-theme="dark"] .labcard,html[data-theme="dark"] .resource-item,
+html[data-theme="dark"] .staff-resource,html[data-theme="dark"] .push-preferences{
+ background:#123528!important;border-color:#285343!important;color:#F0FDF4!important
+}
+html[data-theme="dark"] .welcome h1,html[data-theme="dark"] .panelhead h3,
+html[data-theme="dark"] .anntext b,html[data-theme="dark"] .quick b,
+html[data-theme="dark"] .stat strong,html[data-theme="dark"] .empty h3,
+html[data-theme="dark"] .home-highlights b{color:#F0FDF4!important}
+html[data-theme="dark"] .welcome h1 span,html[data-theme="dark"] footer b{color:#6EE7B7!important}
+html[data-theme="dark"] .welcome p,html[data-theme="dark"] .intro,html[data-theme="dark"] .anntext p,
+html[data-theme="dark"] .quick small,html[data-theme="dark"] .stat span,
+html[data-theme="dark"] footer{color:#B7C9C0!important}
+html[data-theme="dark"] .home-carousel{background:linear-gradient(120deg,#123528,#075B43 70%,#064E3B)!important;border-color:#23845F!important}
+html[data-theme="dark"] .home-carousel-copy>small{color:#6EE7B7!important}
+html[data-theme="dark"] .home-carousel-copy h2{color:#fff!important}
+html[data-theme="dark"] .home-carousel-copy p{color:#D1E7DB!important}
+html[data-theme="dark"] .home-carousel-copy>button,
+html[data-theme="dark"] .herotext button,html[data-theme="dark"] .empty button,
+html[data-theme="dark"] .ok,html[data-theme="dark"] .back-to-top{background:#059669!important;color:#fff!important}
+html[data-theme="dark"] .home-carousel-side{background:#0B2A20!important;color:#6EE7B7!important;border-color:#23845F!important}
+html[data-theme="dark"] .home-carousel-controls button{background:#123528!important;color:#6EE7B7!important;border-color:#23845F!important}
+html[data-theme="dark"] .home-carousel-controls button.active{background:#059669!important}
+html[data-theme="dark"] .home-customizer{background:#123528!important;border-color:#285343!important}
+html[data-theme="dark"] .home-customizer>div:first-child b{color:#F0FDF4!important}
+html[data-theme="dark"] .home-customizer>div:first-child small{color:#B7C9C0!important}
+html[data-theme="dark"] .home-customizer-options label,html[data-theme="dark"] .home-customize-trigger,
+html[data-theme="dark"] .home-customizer-reset,html[data-theme="dark"] .theme-toggle{
+ background:#174535!important;color:#D1FAE5!important;border-color:#32664F!important
+}
+html[data-theme="dark"] .home-customizer-options input{accent-color:#34D399}
+html[data-theme="dark"] .search,html[data-theme="dark"] input,html[data-theme="dark"] textarea,
+html[data-theme="dark"] select{background:#0B2A20!important;color:#F0FDF4!important;border-color:#32664F!important}
+html[data-theme="dark"] .profile,html[data-theme="dark"] .modal{background:#123528!important;color:#F0FDF4!important;border-color:#32664F!important}
+html[data-theme="dark"] .modal h3{color:#fff!important}
+html[data-theme="dark"] .modal p{color:#C4DED1!important}
+html[data-theme="dark"] .mobile-nav button.on{color:#6EE7B7!important}
+html[data-theme="dark"] .mobile-nav button.on b{background:#174535!important}
