@@ -323,3 +323,41 @@ html[data-theme="dark"] footer{color:#a7b6aa!important}
 html[data-theme="dark"] .announcement-filter-tabs button.active{background:#033f00!important;color:#fff!important}
 html[data-theme="dark"] .announcement-read-state.is-read{background:#26332a!important;color:#a7b6aa!important}
 html[data-theme="dark"] .announcement-read-state.is-unread{background:#29432d!important;color:#d9ead5!important}
+
+
+/* FUOYE Micro Hub homepage slideshow and personal layout controls */
+.brand-logo{display:block;width:172px;max-width:100%;height:auto;object-fit:contain}
+.brand{min-height:58px;display:flex;align-items:center;justify-content:flex-start}
+.mobilebrand .brand-logo{width:118px;height:auto;max-height:42px;object-fit:contain}
+.home-tools{display:flex;justify-content:flex-end;margin:0 0 12px}
+.home-customize-trigger,.home-customizer-reset{border:1px solid #cbdcc7;border-radius:10px;background:#fff;color:#033f00;padding:10px 14px;font-size:12px;font-weight:800;cursor:pointer}
+.home-customizer{margin:0 0 18px;padding:18px;border:1px solid #d6e4d2;border-radius:15px;background:#f7faf5}
+.home-customizer>div:first-child b{display:block;color:#18351a;font-size:14px}
+.home-customizer>div:first-child small{display:block;margin-top:4px;color:#657765;font-size:12px}
+.home-customizer-options{display:flex;flex-wrap:wrap;gap:10px;margin:15px 0}
+.home-customizer-options label{display:flex;align-items:center;gap:8px;padding:9px 11px;border:1px solid #dce8d7;border-radius:9px;background:#fff;color:#35513a;font-size:12px;font-weight:700;cursor:pointer}
+.home-customizer-options input{accent-color:#033f00;width:16px;height:16px}
+.home-carousel{position:relative;display:flex;align-items:center;justify-content:space-between;gap:28px;min-height:300px;margin:0 0 22px;padding:38px 42px 62px;overflow:hidden;border:1px solid #d0e0cb;border-radius:20px;background:linear-gradient(120deg,#eaf3e6 0%,#d5e7cf 62%,#c3dcb9 100%);color:#173b1b}
+.home-carousel-copy{position:relative;z-index:1;max-width:650px}
+.home-carousel-copy>small{display:block;margin-bottom:13px;color:#477448;font-size:10px;font-weight:900;letter-spacing:.13em}
+.home-carousel-copy h2{max-width:640px;margin:0;color:#153a19;font-size:clamp(27px,4vw,44px);line-height:1.12;letter-spacing:-.04em}
+.home-carousel-copy p{max-width:600px;margin:14px 0 20px;color:#49664b;font-size:14px;line-height:1.7}
+.home-carousel-copy>button{border:0;border-radius:9px;background:#033f00;color:white;padding:12px 17px;font-size:12px;font-weight:800;cursor:pointer}
+.home-carousel-side{flex:0 0 180px;display:flex;flex-direction:column;align-items:center;justify-content:center;width:180px;height:180px;border:1px solid rgba(3,63,0,.18);border-radius:50%;background:rgba(255,255,255,.34);color:#033f00;text-align:center}
+.home-carousel-side>span{font-size:13px;font-weight:900;letter-spacing:.2em}
+.home-carousel-side>b{font-size:27px;line-height:.95;letter-spacing:.06em}
+.home-carousel-side>small{margin-top:9px;font-size:7px;font-weight:900;letter-spacing:.1em}
+.home-carousel-controls{position:absolute;right:30px;bottom:19px;display:flex;align-items:center;gap:8px}
+.home-carousel-controls button{display:grid;place-items:center;width:25px;height:25px;border:1px solid rgba(3,63,0,.22);border-radius:50%;background:rgba(255,255,255,.55);color:#033f00;font-size:15px;cursor:pointer}
+.home-carousel-controls button.active{width:26px;height:8px;border:0;border-radius:8px;background:#033f00}
+html[data-theme="dark"] .home-carousel{background:linear-gradient(120deg,#1b3421,#223f28 65%,#294b30);border-color:#36553b;color:#e7f1e6}
+html[data-theme="dark"] .home-carousel-copy>small{color:#a8c9a1}
+html[data-theme="dark"] .home-carousel-copy h2{color:#f0f6ee}
+html[data-theme="dark"] .home-carousel-copy p{color:#c1d3bf}
+html[data-theme="dark"] .home-carousel-side{background:rgba(255,255,255,.05);border-color:#49684b;color:#cce3c7}
+html[data-theme="dark"] .home-customizer{background:#19271d;border-color:#304337}
+html[data-theme="dark"] .home-customizer>div:first-child b{color:#e5eee6}
+html[data-theme="dark"] .home-customizer>div:first-child small{color:#a7b6aa}
+html[data-theme="dark"] .home-customizer-options label,html[data-theme="dark"] .home-customize-trigger,html[data-theme="dark"] .home-customizer-reset{background:#243729;color:#dce9dd;border-color:#405a45}
+@media(max-width:760px){.brand-logo{width:145px}.home-carousel{min-height:320px;padding:28px 23px 62px}.home-carousel-side{display:none}.home-carousel-copy h2{font-size:32px}.home-carousel-copy p{font-size:13px}.home-customizer-options{display:grid;grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.home-customizer-options{grid-template-columns:1fr}.home-carousel-copy h2{font-size:28px}}
