@@ -690,3 +690,8 @@ html[data-theme="dark"] .lab-detail-close{background:#174535;color:#d1fae5}
 html[data-theme="dark"] .lab-image-source{color:#6ee7b7}
 html[data-theme="dark"] .lab-equipment-visual{background:#0b2a20}
 @media(max-width:620px){.lab-equipment-visual{flex-basis:92px;min-height:94px}.lab-equipment-visual img{min-height:94px}}
+
+/* Graceful fallback if a Wikimedia Commons photograph is temporarily unavailable */
+.lab-photo-unavailable::after{content:"📷 Photograph temporarily unavailable";display:flex;align-items:center;justify-content:center;min-height:100%;width:100%;padding:12px;text-align:center;color:#45675a;font-size:11px;font-weight:700}
+.lab-detail-visual.lab-photo-unavailable::after{min-height:300px;font-size:14px}
+html[data-theme="dark"] .lab-photo-unavailable::after{color:#c4ded1}
