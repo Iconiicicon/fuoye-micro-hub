@@ -11,6 +11,7 @@ export default function AuthGate({ children }) {
   const [showPassword, setShowPassword] = useState(false);
   const [recoveryMode, setRecoveryMode] = useState(false);
   const [confirmPassword, setConfirmPassword] = useState('');
+  const [recoveryOtp, setRecoveryOtp] = useState('');
   const [form, setForm] = useState({ full_name: '', email: '', password: '', matric_number: '', level: '' });
 
   useEffect(() => {
@@ -60,14 +61,37 @@ export default function AuthGate({ children }) {
         redirectTo: window.location.origin
       });
       if (error) throw error;
-      setMessage('If an account exists for that email, a password-reset link has been sent. Check your inbox and spam folder.');
+      setMode('reset-verify');
+      setMessage('If an account exists for that email, a password-reset code has been sent. Check your inbox and spam folder.');
     } catch (error) {
-      setMessage(error.message || 'We could not send the reset link. Please try again.');
+      setMessage(error.message || 'We could not send the reset code. Please try again.');
     } finally {
       setBusy(false);
     }
   };
 
+  const verifyPasswordResetOtp = async (e) => {
+    e.preventDefault();
+    if (!supabase) return;
+    setBusy(true);
+    setMessage('');
+    try {
+      const { data, error } = await supabase.auth.verifyOtp({
+        email: form.email.trim(),
+        token: recoveryOtp.trim(),
+        type: 'recovery'
+      });
+      if (error) throw error;
+      if (!data.session) throw new Error('The code was accepted but no recovery session was returned. Please request a new code.');
+      setSession(data.session);
+      setRecoveryMode(true);
+      setMessage('');
+    } catch (error) {
+      setMessage(error.message || 'That code is invalid or expired. Request a new code and try again.');
+    } finally {
+      setBusy(false);
+    }
+  };
   const saveNewPassword = async (e) => {
     e.preventDefault();
     if (form.password.length < 8) {
@@ -145,14 +169,24 @@ export default function AuthGate({ children }) {
 
   if (session) return <><div className="account-strip"><span>Signed in{profile?.full_name ? `, ${profile.full_name}` : ''} · FUOYE Microbiology</span><button onClick={() => supabase.auth.signOut()}>Sign out</button></div>{React.cloneElement(children,{profile,session,onProfileUpdate:setProfile})}</>;
 
+  if (mode === 'reset-verify') return <div className="auth-screen"><form className="auth-card" onSubmit={verifyPasswordResetOtp}>
+    <div className="logo">M<span>.</span></div>
+    <p className="auth-kicker">FUOYE MICRO HUB</p>
+    <h1>Enter your reset code.</h1>
+    <p className="auth-sub">Enter the one-time code sent to {form.email}. The code expires, so use the newest email.</p>
+    <label>Verification code<input type="text" inputMode="numeric" autoComplete="one-time-code" value={recoveryOtp} onChange={(e) => setRecoveryOtp(e.target.value.replace(/\s/g, ''))} required maxLength={12} placeholder="Enter the code from your email" /></label>
+    {message && <p className="auth-message" role="status">{message}</p>}
+    <button className="auth-submit" disabled={busy}>{busy ? 'Verifying…' : 'Verify code →'}</button>
+    <p className="auth-switch"><button type="button" onClick={() => { setMode('reset'); setRecoveryOtp(''); setMessage(''); }}>← Send a new code</button></p>
+  </form></div>;
   if (mode === 'reset') return <div className="auth-screen"><form className="auth-card" onSubmit={requestPasswordReset}>
     <div className="logo">M<span>.</span></div>
     <p className="auth-kicker">FUOYE MICRO HUB</p>
     <h1>Reset your password.</h1>
-    <p className="auth-sub">Enter the email address linked to your account. We'll send you a secure reset link.</p>
+    <p className="auth-sub">Enter the email address linked to your account. We'll send you a one-time password-reset code.</p>
     <label>Email address<input type="email" name="email" value={form.email} onChange={change} required autoComplete="email" placeholder="you@example.com" /></label>
     {message && <p className="auth-message" role="status">{message}</p>}
-    <button className="auth-submit" disabled={busy}>{busy ? 'Sending…' : 'Send reset link →'}</button>
+    <button className="auth-submit" disabled={busy}>{busy ? 'Sending…' : 'Send reset code →'}</button>
     <p className="auth-switch"><button type="button" onClick={() => { setMode('login'); setMessage(''); }}>← Back to sign in</button></p>
   </form></div>;
 
