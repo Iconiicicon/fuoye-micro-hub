@@ -677,3 +677,16 @@ html[data-theme="dark"] .lab-safety-note b{color:#a7f3d0}
 html[data-theme="dark"] .lab-detail-close{background:#174535;color:#d1fae5}
 @media(max-width:900px){.lab-equipment-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.lab-intro{grid-template-columns:1fr;padding:17px}.lab-intro-art{min-height:150px}.lab-intro-art span{font-size:65px}.lab-equipment-grid{grid-template-columns:1fr}.lab-detail-modal{grid-template-columns:1fr;max-height:88vh}.lab-detail-visual{min-height:145px}.lab-detail-visual span{font-size:65px}.lab-detail-copy{padding:22px}}
+
+
+/* Real equipment photographs in the Microbiology Learning Centre */
+.lab-equipment-visual{overflow:hidden;padding:0;min-height:104px;flex-basis:104px;background:#eaf4ed}
+.lab-equipment-visual img{display:block;width:100%;height:100%;min-height:104px;object-fit:cover;border-radius:11px}
+.lab-detail-visual{position:relative;overflow:hidden;padding:0}
+.lab-detail-visual img{display:block;width:100%;height:100%;min-height:300px;object-fit:cover}
+.lab-detail-visual>small{position:absolute;left:12px;bottom:12px;padding:7px 9px;border-radius:7px;background:#062e24d9;color:#fff!important;font-size:8px;letter-spacing:1.2px}
+.lab-image-source{display:inline-block;margin:12px 0 2px;color:#047857;font-size:11px;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.lab-image-pending{margin:12px 0 2px!important;font-size:11px!important;font-style:italic}
+html[data-theme="dark"] .lab-image-source{color:#6ee7b7}
+html[data-theme="dark"] .lab-equipment-visual{background:#0b2a20}
+@media(max-width:620px){.lab-equipment-visual{flex-basis:92px;min-height:94px}.lab-equipment-visual img{min-height:94px}}
