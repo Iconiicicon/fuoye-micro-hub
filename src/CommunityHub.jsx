@@ -24,6 +24,9 @@ function CommunityHub({ supabase, session, profile, isAdmin, section = 'Campus E
   const [replyDrafts, setReplyDrafts] = useState({});
   const [mediaFile, setMediaFile] = useState(null);
   const [expandedThread, setExpandedThread] = useState(null);
+  const [forumSearch, setForumSearch] = useState('');
+  const [forumCourseFilter, setForumCourseFilter] = useState('all');
+  const [coursePickerSearch, setCoursePickerSearch] = useState('');
 
   const load = useCallback(async () => {
     if (!supabase) return;
@@ -143,6 +146,13 @@ function CommunityHub({ supabase, session, profile, isAdmin, section = 'Campus E
   const visibleEvents = events.filter(item => item.status === 'published' || item.created_by === session.user.id || isAdmin);
   const visibleUpdates = updates.filter(item => item.status === 'published' || item.created_by === session.user.id || isAdmin);
   const displayName = profile?.full_name || session.user.email || 'FUOYE member';
+  const visibleForumThreads = useMemo(() => threads.filter(thread => {
+    const course = courseMap.get(thread.course_id);
+    const matchesCourse = forumCourseFilter === 'all' || (forumCourseFilter === 'general' ? !thread.course_id : thread.course_id === forumCourseFilter);
+    const haystack = [thread.title, thread.body, course?.course_code, course?.course_title].filter(Boolean).join(' ').toLowerCase();
+    return matchesCourse && haystack.includes(forumSearch.trim().toLowerCase());
+  }), [threads, courseMap, forumCourseFilter, forumSearch]);
+  const filteredCourseOptions = courses.filter(course => `${course.course_code} ${course.course_title}`.toLowerCase().includes(coursePickerSearch.trim().toLowerCase()));
 
   const renderMedia = (item) => item.media_path ? (
     item.media_type?.startsWith('video/') ?
@@ -191,12 +201,14 @@ function CommunityHub({ supabase, session, profile, isAdmin, section = 'Campus E
         <div className="community-intro-card"><div><small>LEARN TOGETHER</small><h4>Ask. Explain. Understand.</h4><p>Start a course discussion, ask for clarification or share a tutorial. Keep posts constructive and academically focused.</p></div><span>◎</span></div>
         <form className="community-form" onSubmit={submitThread}>
           <h4>Start a discussion</h4><label>Discussion title<input required maxLength="180" value={threadForm.title} onChange={e => setThreadForm(v => ({ ...v, title: e.target.value }))} placeholder="e.g. Can someone explain bacterial growth phases?" /></label>
-          <label>Related course<select value={threadForm.course_id} onChange={e => setThreadForm(v => ({ ...v, course_id: e.target.value }))}><option value="">General microbiology discussion</option>{courses.map(course => <option key={course.id} value={course.id}>{course.course_code} — {course.course_title}</option>)}</select></label>
+          <label>Find a course<input type="search" value={coursePickerSearch} onChange={e => setCoursePickerSearch(e.target.value)} placeholder="Search course code or title…" /></label>
+          <label>Related course<select value={threadForm.course_id} onChange={e => setThreadForm(v => ({ ...v, course_id: e.target.value }))}><option value="">General microbiology discussion</option>{filteredCourseOptions.map(course => <option key={course.id} value={course.id}>{course.course_code} — {course.course_title}</option>)}</select><small>{filteredCourseOptions.length} matching courses</small></label>
           <label>Question or tutorial<textarea required rows="4" maxLength="6000" value={threadForm.body} onChange={e => setThreadForm(v => ({ ...v, body: e.target.value }))} placeholder="Write your question, explanation or tutorial here…" /></label>
           <button className="auth-submit" disabled={busy}>{busy ? 'Publishing…' : 'Publish discussion →'}</button>
         </form>
-        <div className="community-section-heading"><div><small>STUDENT DISCUSSIONS</small><h4>Recent conversations</h4></div><span>{threads.length} discussions</span></div>
-        {threads.length ? <div className="community-feed">{threads.map(thread => <article className="forum-thread" key={thread.id}><div className="community-card-body"><div className="community-card-meta"><span>{courseMap.get(thread.course_id)?.course_code || 'GENERAL DISCUSSION'}</span><time>{new Date(thread.created_at).toLocaleString()}</time></div><h4>{thread.title}</h4><p>{thread.body}</p><button className="forum-replies-toggle" onClick={() => expandedThread === thread.id ? setExpandedThread(null) : loadReplies(thread.id)}>{expandedThread === thread.id ? 'Hide replies' : 'View / add replies'}</button>{expandedThread === thread.id && <div className="forum-replies">{(replies[thread.id] || []).map(reply => <div className="forum-reply" key={reply.id}><p>{reply.body}</p><small>{new Date(reply.created_at).toLocaleString()}</small></div>)}<div className="forum-reply-form"><textarea rows="2" value={replyDrafts[thread.id] || ''} onChange={e => setReplyDrafts(v => ({ ...v, [thread.id]: e.target.value }))} placeholder="Write a helpful reply…"/><button disabled={busy || !(replyDrafts[thread.id] || '').trim()} onClick={() => submitReply(thread.id)}>Reply</button></div></div>}</div></article>)}</div> : <div className="course-state">No discussions yet. Start the first course conversation.</div>}
+        <div className="forum-toolbar"><label className="forum-search"><span>⌕</span><input type="search" value={forumSearch} onChange={e => setForumSearch(e.target.value)} placeholder="Search discussions, topics or course codes…" aria-label="Search discussions" /></label><select value={forumCourseFilter} onChange={e => setForumCourseFilter(e.target.value)} aria-label="Filter discussions by course"><option value="all">All courses</option><option value="general">General discussions</option>{courses.map(course => <option key={course.id} value={course.id}>{course.course_code}</option>)}</select></div>
+        <div className="community-section-heading"><div><small>STUDENT DISCUSSIONS</small><h4>Recent conversations</h4></div><span>{visibleForumThreads.length} of {threads.length} discussions</span></div>
+        {visibleForumThreads.length ? <div className="community-feed">{visibleForumThreads.map(thread => <article className="forum-thread" key={thread.id}><div className="community-card-body"><div className="community-card-meta"><span>{courseMap.get(thread.course_id)?.course_code || 'GENERAL DISCUSSION'}</span><time>{new Date(thread.created_at).toLocaleString()}</time></div><h4>{thread.title}</h4><p>{thread.body}</p><button className="forum-replies-toggle" onClick={() => expandedThread === thread.id ? setExpandedThread(null) : loadReplies(thread.id)}>{expandedThread === thread.id ? 'Hide replies' : 'View / add replies'}</button>{expandedThread === thread.id && <div className="forum-replies">{(replies[thread.id] || []).map(reply => <div className="forum-reply" key={reply.id}><p>{reply.body}</p><small>{new Date(reply.created_at).toLocaleString()}</small></div>)}<div className="forum-reply-form"><textarea rows="2" value={replyDrafts[thread.id] || ''} onChange={e => setReplyDrafts(v => ({ ...v, [thread.id]: e.target.value }))} placeholder="Write a helpful reply…"/><button disabled={busy || !(replyDrafts[thread.id] || '').trim()} onClick={() => submitReply(thread.id)}>Reply</button></div></div>}</div></article>)}</div> : <div className="course-state">{threads.length ? 'No discussions match your search or course filter. Try clearing the filters.' : 'No discussions yet. Start the first course conversation.'}</div>}
       </>}
     </>}
     <p className="fine">Community submissions are moderated. Do not share private contact details, exact residential addresses, unverified accusations or emergency reports in place of contacting the appropriate authorities.</p>
