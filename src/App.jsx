@@ -9,6 +9,7 @@ import DepartmentDirectory from './DepartmentDirectory.jsx';
 import DepartmentLeadership from './DepartmentLeadership.jsx';
 import AcademicCalendar from './AcademicCalendar.jsx';
 import CBTCentre from './CBTCentre.jsx';
+import AiChatWidget from './AiChatWidget.jsx';
 import './auth.css';
 
 const COURSE_FILE_MIME_TYPES = {
@@ -362,6 +363,7 @@ return <div className="shell"><aside className={`sidebar ${mobileMenuOpen?'mobil
 </section>}
 
 {showBackTop&&<button type="button" className="back-to-top" aria-label="Back to top" onClick={()=>window.scrollTo({top:0,behavior:'smooth'})}>↑<span>Back to top</span></button>}\n<footer>FUOYE MICRO HUB <b>✳</b><span>Built for learning. Designed for everyone.</span><span>MICROBIOLOGY · PHASE 01</span></footer></div></main>
+<AiChatWidget />
 <nav className="mobile-nav">{[['Overview','⌂'],['Department Directory','♙'],['Department Leadership','✳'],['Announcements','◉'],['Courses','▤'],['Past Questions','▧'],['GPA Calculator','◈'],['Academic Records','▤'],['Campus Events','▦'],["What's Happening",'⌖'],['Academic Forum','◎'],...(isStaff?[['Staff Uploads','⇧']]:[])].map(([n,ic])=><button className={active===n?'on':''} key={n} onClick={()=>open(n)}><b>{ic}</b><small>{n==='GPA Calculator'?'GPA':n==='Staff Uploads'?'Uploads':n}</small></button>)}</nav>
 {notice&&<div className="backdrop" onClick={()=>setNotice(null)}><div className="modal" onClick={e=>e.stopPropagation()}><button className="close" onClick={()=>setNotice(null)}>×</button><small>FUOYE MICRO HUB</small><h3>{notice.title}</h3><p>{notice.body}</p><button className="ok" onClick={()=>setNotice(null)}>Got it</button></div></div>}</div>
 }
