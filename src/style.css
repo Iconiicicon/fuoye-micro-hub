@@ -792,3 +792,87 @@ html[data-theme="dark"] .organism-credit p{color:#c4ded1}
 html[data-theme="dark"] .organism-credit a{color:#6ee7b7}
 @media(max-width:900px){.organism-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.organism-toolbar{grid-template-columns:1fr}.organism-toolbar>select{min-height:42px}.organism-grid{grid-template-columns:1fr}.organism-visual{height:190px}.organism-modal{grid-template-columns:1fr;max-height:88vh}.organism-modal-image{position:relative;min-height:190px}.organism-modal-image img{height:210px}.organism-modal-copy{padding:22px}}
+
+
+/* Department Leadership profiles */
+.leadership-page{overflow:hidden}
+.leadership-intro{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:22px;align-items:center;margin:18px 0 22px;padding:26px;border:1px solid #d7eee2;border-radius:18px;background:linear-gradient(125deg,#effcf4,#fffdf5 72%)}
+.leadership-intro>div:first-child>span{font-size:9px;font-weight:900;letter-spacing:1.6px;color:#047857}
+.leadership-intro h2{max-width:680px;margin:10px 0;color:#064e3b;font-size:clamp(23px,3vw,35px);line-height:1.12;letter-spacing:-.8px}
+.leadership-intro p{max-width:720px;margin:0;color:#52675d;font-size:12px;line-height:1.75}
+.leadership-mark{min-height:145px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;border-radius:15px;background:radial-gradient(circle at 50% 35%,#d1fae5,#a7f3d0 72%);color:#065f46}
+.leadership-mark>b{font-size:29px;letter-spacing:2px}
+.leadership-mark>span{font-size:9px;font-weight:900;letter-spacing:2px}
+.leadership-mark>i{font-style:normal;font-size:28px}
+.leadership-adminbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 17px;border:1px solid #cfe7d7;border-radius:13px;background:#f0fdf4;margin:18px 0}
+.leadership-adminbar>div{display:flex;flex-direction:column;gap:4px}
+.leadership-adminbar b{font-size:12px;color:#064e3b}
+.leadership-adminbar span{font-size:10px;line-height:1.5;color:#52675d}
+.leadership-adminbar button,.leadership-empty button{border:0;border-radius:9px;background:#047857;color:#fff;padding:11px 14px;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap}
+.leadership-message{padding:10px 13px;border-radius:9px;background:#ecfdf5;color:#065f46;font-size:11px;line-height:1.5}
+.leadership-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;min-height:190px;padding:28px;border:1px dashed #b7d8c3;border-radius:15px;background:#fbfefb;text-align:center;color:#52675d}
+.leadership-empty>span{font-size:28px;color:#059669}
+.leadership-empty>b{font-size:14px;color:#17352d}
+.leadership-empty p{max-width:500px;margin:0;font-size:11px;line-height:1.7}
+.leadership-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.leadership-card{display:grid;grid-template-columns:150px minmax(0,1fr);overflow:hidden;border:1px solid #dce9df;border-radius:16px;background:#fffdf5;min-width:0}
+.leadership-photo{min-height:190px;background:linear-gradient(145deg,#ecfdf5,#d1fae5);display:grid;place-items:center;overflow:hidden}
+.leadership-photo img{display:block;width:100%;height:100%;min-height:190px;object-fit:cover;object-position:center 25%}
+.leadership-photo-placeholder{width:100%;height:100%;min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;color:#047857}
+.leadership-photo-placeholder>span{font-size:38px}
+.leadership-photo-placeholder>small{font-size:8px;font-weight:900;letter-spacing:1.2px}
+.leadership-photo-placeholder>em{font-style:normal;font-size:8px;letter-spacing:1px;color:#648075}
+.leadership-photo.photo-missing:after{content:"Official photograph unavailable";padding:15px;text-align:center;color:#45675a;font-size:10px}
+.leadership-card-copy{display:flex;flex-direction:column;align-items:flex-start;gap:7px;padding:17px;min-width:0}
+.leadership-card-copy>small{font-size:8px;font-weight:900;letter-spacing:1.1px;color:#047857}
+.leadership-card-copy h4{margin:0;color:#17352d;font-size:17px;line-height:1.25;overflow-wrap:anywhere}
+.leadership-card-copy>b{font-size:11px;line-height:1.5;color:#45675a}
+.leadership-card-copy>p{margin:2px 0;color:#52675d;font-size:10px;line-height:1.7}
+.leadership-card-copy>a{font-size:10px;color:#047857;text-decoration:underline;overflow-wrap:anywhere}
+.leadership-card-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:9px}
+.leadership-card-actions button,.leadership-archived button{border:1px solid #cfe0d5;border-radius:8px;background:#f0fdf4;color:#065f46;padding:7px 10px;font-size:10px;font-weight:800;cursor:pointer}
+.leadership-card-actions .archive{background:#fff7ed;border-color:#fed7aa;color:#9a3412}
+.leadership-archived{margin-top:24px;padding:15px;border:1px solid #e5e9e6;border-radius:13px}
+.leadership-archived>b{display:block;margin-bottom:10px;color:#45675a;font-size:11px}
+.leadership-archived>div{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #edf1ed}
+.leadership-archived>div>span{flex:1;font-size:10px;color:#52675d}
+.leadership-footnote{margin:22px 0 0;padding-top:14px;border-top:1px solid #e6eee8;color:#718078;font-size:9px;line-height:1.7}
+.leadership-editor-backdrop{position:fixed;inset:0;z-index:1200;display:grid;place-items:center;padding:18px;background:#061b14b8}
+.leadership-editor{width:min(600px,100%);max-height:90vh;overflow:auto;padding:24px;border-radius:17px;background:#fffdf5;color:#17352d;box-shadow:0 24px 80px #0005}
+.leadership-editor-head{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin-bottom:18px}
+.leadership-editor-head small{font-size:9px;font-weight:900;letter-spacing:1.2px;color:#047857}
+.leadership-editor-head h3{margin:6px 0 0;color:#064e3b;font-size:21px}
+.leadership-editor-head>button{width:34px;height:34px;border:0;border-radius:50%;background:#e8f5ec;color:#064e3b;font-size:23px;cursor:pointer}
+.leadership-editor>label{display:flex;flex-direction:column;gap:6px;margin:12px 0;color:#244b3b;font-size:10px;font-weight:800}
+.leadership-editor input,.leadership-editor textarea{width:100%;border:1px solid #d7e6dc;border-radius:9px;background:#fff;padding:11px 12px;color:#17352d;font:inherit;font-size:12px;outline:none}
+.leadership-editor input:focus,.leadership-editor textarea:focus{border-color:#059669;box-shadow:0 0 0 3px #05966918}
+.leadership-editor textarea{resize:vertical;line-height:1.6}
+.leadership-form-note{margin:5px 0 12px;color:#718078;font-size:9px;line-height:1.6}
+.leadership-editor-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:18px}
+.leadership-editor-actions button{border:0;border-radius:9px;padding:10px 15px;background:#047857;color:#fff;font-size:11px;font-weight:800;cursor:pointer}
+.leadership-editor-actions .secondary{border:1px solid #d7e6dc;background:#fff;color:#45675a}
+.leadership-editor-actions button:disabled{opacity:.6;cursor:wait}
+html[data-theme="dark"] .leadership-intro{background:linear-gradient(125deg,#123f32,#0b2a20 75%);border-color:#285343}
+html[data-theme="dark"] .leadership-intro h2{color:#f0fdf4}
+html[data-theme="dark"] .leadership-intro p{color:#c4ded1}
+html[data-theme="dark"] .leadership-intro>div:first-child>span{color:#6ee7b7}
+html[data-theme="dark"] .leadership-mark{background:radial-gradient(circle at 50% 35%,#1c6049,#0c392c 75%);color:#a7f3d0}
+html[data-theme="dark"] .leadership-adminbar{background:#0b2a20;border-color:#285343}
+html[data-theme="dark"] .leadership-adminbar b,html[data-theme="dark"] .leadership-empty>b{color:#f0fdf4}
+html[data-theme="dark"] .leadership-adminbar span,html[data-theme="dark"] .leadership-empty p{color:#c4ded1}
+html[data-theme="dark"] .leadership-empty{background:#0b2a20;border-color:#32664f;color:#c4ded1}
+html[data-theme="dark"] .leadership-card{background:#123528;border-color:#285343}
+html[data-theme="dark"] .leadership-photo{background:linear-gradient(145deg,#174535,#0b2a20)}
+html[data-theme="dark"] .leadership-photo-placeholder{color:#6ee7b7}
+html[data-theme="dark"] .leadership-photo-placeholder>em{color:#c4ded1}
+html[data-theme="dark"] .leadership-card-copy h4{color:#f0fdf4}
+html[data-theme="dark"] .leadership-card-copy>b,html[data-theme="dark"] .leadership-card-copy>p,html[data-theme="dark"] .leadership-archived>div>span{color:#c4ded1}
+html[data-theme="dark"] .leadership-card-copy>a{color:#6ee7b7}
+html[data-theme="dark"] .leadership-footnote{border-color:#285343;color:#a8c0b4}
+html[data-theme="dark"] .leadership-editor{background:#123528;color:#f0fdf4}
+html[data-theme="dark"] .leadership-editor-head h3{color:#f0fdf4}
+html[data-theme="dark"] .leadership-editor>label{color:#d1fae5}
+html[data-theme="dark"] .leadership-editor input,html[data-theme="dark"] .leadership-editor textarea{background:#0b2a20;border-color:#32664f;color:#f0fdf4}
+html[data-theme="dark"] .leadership-editor-actions .secondary{background:#174535;border-color:#32664f;color:#d1fae5}
+@media(max-width:980px){.leadership-grid{grid-template-columns:1fr}}
+@media(max-width:620px){.leadership-intro{grid-template-columns:1fr;padding:18px}.leadership-mark{min-height:105px}.leadership-adminbar{align-items:flex-start;flex-direction:column}.leadership-card{grid-template-columns:112px minmax(0,1fr)}.leadership-photo,.leadership-photo img,.leadership-photo-placeholder{min-height:165px}.leadership-card-copy{padding:13px}.leadership-card-copy h4{font-size:14px}.leadership-editor{padding:19px}}
