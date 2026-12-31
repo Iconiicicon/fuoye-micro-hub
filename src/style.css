@@ -695,3 +695,14 @@ html[data-theme="dark"] .lab-equipment-visual{background:#0b2a20}
 .lab-photo-unavailable::after{content:"📷 Photograph temporarily unavailable";display:flex;align-items:center;justify-content:center;min-height:100%;width:100%;padding:12px;text-align:center;color:#45675a;font-size:11px;font-weight:700}
 .lab-detail-visual.lab-photo-unavailable::after{min-height:300px;font-size:14px}
 html[data-theme="dark"] .lab-photo-unavailable::after{color:#c4ded1}
+
+/* Academic Forum discovery and course picker */
+.forum-toolbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,260px);gap:10px;margin:18px 0 8px}
+.forum-search{display:flex;align-items:center;gap:9px;border:1px solid #d7e6dc;background:#fff;border-radius:11px;padding:0 12px;color:#047857}
+.forum-search>span{font-size:22px}
+.forum-search input{width:100%;border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;padding:12px 0;color:#17352d!important;font-size:12px}
+.forum-toolbar>select{min-width:0;border:1px solid #d7e6dc;border-radius:11px;background:#fff;padding:0 12px;color:#17352d;font-size:12px}
+.community-form label>small{display:block;margin-top:5px;color:#718078;font-size:10px}
+html[data-theme="dark"] .forum-search,html[data-theme="dark"] .forum-toolbar>select{background:#0b2a20;border-color:#32664f;color:#f0fdf4}
+html[data-theme="dark"] .forum-search input{color:#f0fdf4!important}
+@media(max-width:620px){.forum-toolbar{grid-template-columns:1fr}.forum-toolbar>select{min-height:42px}}
