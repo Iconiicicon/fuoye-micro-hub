@@ -19,7 +19,6 @@ export default function AiChatWidget() {
     setMessages(current => [...current, { role: 'user', text }]);
     setDraft('');
     setNotice(true);
-    setMessages(current => [...current, { role: 'user', text }]);
   };
 
   return (
