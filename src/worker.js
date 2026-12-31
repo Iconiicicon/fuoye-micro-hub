@@ -59,7 +59,7 @@ export default {
       try {
         const result = await env.AI.run(MODEL, {
           messages: [{ role: "system", content: SYSTEM_PROMPT }, ...safeMessages],
-          max_tokens: 700,
+          max_completion_tokens: 700,
         });
 
         const answer = result?.response;
