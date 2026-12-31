@@ -9,6 +9,8 @@ export default function AuthGate({ children }) {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [showNewPassword, setShowNewPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [recoveryMode, setRecoveryMode] = useState(false);
   const [confirmPassword, setConfirmPassword] = useState('');
   const [recoveryOtp, setRecoveryOtp] = useState('');
@@ -109,6 +111,8 @@ export default function AuthGate({ children }) {
       if (error) throw error;
       setRecoveryMode(false);
       setConfirmPassword('');
+      setShowNewPassword(false);
+      setShowConfirmPassword(false);
       setForm((current) => ({ ...current, password: '' }));
       setMessage('Your password has been updated successfully.');
     } catch (error) {
@@ -161,8 +165,8 @@ export default function AuthGate({ children }) {
     <p className="auth-kicker">FUOYE MICRO HUB</p>
     <h1>Set a new password.</h1>
     <p className="auth-sub">Choose a new password with at least 8 characters.</p>
-    <label>New password<input type="password" value={form.password} onChange={(e) => setForm((current) => ({ ...current, password: e.target.value }))} minLength={8} required autoComplete="new-password" placeholder="At least 8 characters" /></label>
-    <label>Confirm new password<input type="password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} minLength={8} required autoComplete="new-password" placeholder="Enter the same password again" /></label>
+    <label>New password<div className="password-field"><input type={showNewPassword ? 'text' : 'password'} value={form.password} onChange={(e) => setForm((current) => ({ ...current, password: e.target.value }))} minLength={8} required autoComplete="new-password" placeholder="At least 8 characters" /><button className="password-toggle" type="button" onClick={() => setShowNewPassword((visible) => !visible)} aria-label={showNewPassword ? 'Hide new password' : 'Show new password'} aria-pressed={showNewPassword}>{showNewPassword ? 'Hide' : 'Show'}</button></div></label>
+    <label>Confirm new password<div className="password-field"><input type={showConfirmPassword ? 'text' : 'password'} value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} minLength={8} required autoComplete="new-password" placeholder="Enter the same password again" /><button className="password-toggle" type="button" onClick={() => setShowConfirmPassword((visible) => !visible)} aria-label={showConfirmPassword ? 'Hide confirmation password' : 'Show confirmation password'} aria-pressed={showConfirmPassword}>{showConfirmPassword ? 'Hide' : 'Show'}</button></div></label>
     {message && <p className="auth-message" role="status">{message}</p>}
     <button className="auth-submit" disabled={busy}>{busy ? 'Updating…' : 'Update password →'}</button>
   </form></div>;
