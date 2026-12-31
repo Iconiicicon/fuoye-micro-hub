@@ -706,3 +706,39 @@ html[data-theme="dark"] .lab-photo-unavailable::after{color:#c4ded1}
 html[data-theme="dark"] .forum-search,html[data-theme="dark"] .forum-toolbar>select{background:#0b2a20;border-color:#32664f;color:#f0fdf4}
 html[data-theme="dark"] .forum-search input{color:#f0fdf4!important}
 @media(max-width:620px){.forum-toolbar{grid-template-columns:1fr}.forum-toolbar>select{min-height:42px}}
+
+/* Practical learning guides */
+.lab-guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.lab-guide-card{display:flex;gap:14px;align-items:flex-start;text-align:left;padding:17px;border:1px solid #dce9df;border-radius:15px;background:#fffdf5;color:#17352d;cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s}
+.lab-guide-card:hover{transform:translateY(-3px);border-color:#86efac;box-shadow:0 10px 26px #064e3b12}
+.lab-guide-number{flex:0 0 42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#dcfce7;color:#047857;font-size:13px;font-weight:900}
+.lab-guide-copy{display:flex;flex-direction:column;gap:7px;min-width:0}
+.lab-guide-copy small{font-size:9px;letter-spacing:1px;font-weight:800;color:#047857;text-transform:uppercase}
+.lab-guide-copy b{font-size:15px;color:#17352d}
+.lab-guide-copy>span{font-size:11px;line-height:1.6;color:#64756d}
+.lab-guide-copy em{font-style:normal;font-size:10px;font-weight:800;color:#047857;margin-top:4px}
+.lab-guide-modal{position:relative;width:min(760px,100%);max-height:min(88vh,820px);overflow:auto;background:#fffdf5;color:#17352d;border-radius:20px;box-shadow:0 24px 80px #0005}
+.lab-guide-modal-head{padding:30px 34px 26px;background:linear-gradient(125deg,#064e3b,#047857);color:#fff}
+.lab-guide-modal-head>small{font-size:9px;font-weight:800;letter-spacing:1.5px;color:#a7f3d0}
+.lab-guide-modal-head>span{float:right;font-size:10px;font-weight:800;color:#d1fae5}
+.lab-guide-modal-head h3{font-size:clamp(23px,4vw,32px);line-height:1.15;margin:16px 38px 8px 0;color:#fff}
+.lab-guide-modal-head p{font-size:12px;line-height:1.6;color:#d1fae5;margin:0}
+.lab-guide-modal-body{padding:25px 34px 30px}
+.lab-guide-objective{padding:15px 17px;border-radius:12px;background:#ecfdf5;border-left:3px solid #059669;margin-bottom:22px}
+.lab-guide-objective b{font-size:9px;letter-spacing:1.2px;color:#047857}
+.lab-guide-objective p{font-size:12px;line-height:1.65;color:#244b3b;margin:6px 0 0}
+.lab-guide-topic{display:grid;grid-template-columns:30px 1fr;gap:12px;padding:15px 0;border-bottom:1px solid #e6eee8}
+.lab-guide-topic>span{font-size:10px;font-weight:900;color:#059669;padding-top:3px}
+.lab-guide-topic h4{font-size:13px;color:#064e3b;margin:0 0 6px}
+.lab-guide-topic p{font-size:12px;line-height:1.75;color:#52675d;margin:0}
+.lab-guide-modal-body>.fine{margin:20px 0}
+html[data-theme="dark"] .lab-guide-card{background:#123528;border-color:#285343}
+html[data-theme="dark"] .lab-guide-copy b{color:#f0fdf4}
+html[data-theme="dark"] .lab-guide-copy>span{color:#c4ded1}
+html[data-theme="dark"] .lab-guide-modal{background:#123528;color:#f0fdf4}
+html[data-theme="dark"] .lab-guide-modal-body{background:#123528}
+html[data-theme="dark"] .lab-guide-objective{background:#0b2a20}
+html[data-theme="dark"] .lab-guide-objective p,html[data-theme="dark"] .lab-guide-topic p{color:#c4ded1}
+html[data-theme="dark"] .lab-guide-topic{border-color:#285343}
+html[data-theme="dark"] .lab-guide-topic h4{color:#a7f3d0}
+@media(max-width:620px){.lab-guide-grid{grid-template-columns:1fr}.lab-guide-modal-head{padding:25px 22px 22px}.lab-guide-modal-body{padding:20px 22px 24px}}
